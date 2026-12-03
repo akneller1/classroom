@@ -50,6 +50,13 @@ tr.good td{background:#effaf2}tr.badrow td{background:#fdf0ef}
 .symbols button{font-size:1.05rem;min-width:40px;padding:5px 8px;border:1px solid #9fb0c8;border-radius:8px;background:#fff;cursor:pointer}
 .legend{font-size:.8rem;color:#4a5568;margin-top:6px}
 #summary{display:none}
+.settings{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-start}
+.settings fieldset{border:0;margin:0;padding:0;min-width:0}.settings legend{font-weight:700;color:var(--navy);padding:0;margin-bottom:6px}
+.settings .opts{display:flex;flex-wrap:wrap;gap:6px}
+.settings .opt{display:inline-flex;align-items:center;gap:6px;border:1px solid #9fb0c8;border-radius:8px;padding:6px 10px;background:#fff;cursor:pointer;font-size:.95rem}
+.settings .opt:has(input:checked){background:#eef3fa;border-color:var(--navy)}
+.settings .note{flex-basis:100%;font-size:.85rem;color:#4a5568;margin:0}
+.settings .note.warn{color:var(--bad)}
 .teacher{margin-top:18px}.teacher input{padding:7px 9px;border:1px solid #bbb;border-radius:8px;width:110px}
 #printArea{display:none}
 @media (max-width:860px){.grid,.banks{grid-template-columns:1fr}}
@@ -65,12 +72,22 @@ tr.good td{background:#effaf2}tr.badrow td{background:#fdf0ef}
 <body><div class="wrap">
 <header class="hero">
   <div><div class="kicker">Geometry · Triangle Congruence</div><h1>Triangle Congruence Proofs</h1>
-  <div class="setcode">Set <span id="seedLbl"></span> · 12 proofs from drag-and-drop to written CPCTC</div></div>
+  <div class="setcode">Set <span id="seedLbl"></span> · <span id="setDesc">12 proofs from drag-and-drop to written CPCTC</span></div></div>
   <div class="tools">
     <button class="btn light" id="newSet">↻ New set</button>
     <button class="btn light" id="printWs">🖨 Print worksheet</button>
   </div>
 </header>
+
+<section class="card settings" id="settings" aria-label="Teacher settings">
+  <fieldset><legend>Postulates and theorems to include</legend><div class="opts" id="postOpts"></div></fieldset>
+  <fieldset><legend>CPCTC</legend><div class="opts">
+    <label class="opt"><input type="radio" name="cpctc" value="mix"> Some proofs (last proofs use CPCTC)</label>
+    <label class="opt"><input type="radio" name="cpctc" value="none"> None: prove the triangles congruent only</label>
+    <label class="opt"><input type="radio" name="cpctc" value="all"> Every proof ends with CPCTC</label>
+  </div></fieldset>
+  <p class="note" id="setNote">Changes apply right away and are saved in the students' link below.</p>
+</section>
 
 <nav class="progress" id="progress" aria-label="Proofs"></nav>
 <div class="stagebar"><h2 id="stageTitle"></h2><p id="stageHow"></p></div>
@@ -116,17 +133,44 @@ tr.good td{background:#effaf2}tr.badrow td{background:#fdf0ef}
 'use strict';
 var P=window.MK_PROOFS, $=function(id){return document.getElementById(id)};
 var studentMode=new URLSearchParams(location.search).get('student')==='1';
-if(studentMode){document.querySelector('.teacher').hidden=true;$('showAns').hidden=true;}
+if(studentMode){document.querySelector('.teacher').hidden=true;$('settings').hidden=true;$('showAns').hidden=true;}
 var seed=Number((location.hash.match(/seed=(\d+)/)||[])[1])||Math.floor(Math.random()*900000)+100000;
+var settings=readSettings();
 var set, cur=0, state=[], sel=null, lastFocus=null;
-var STORE='mk-proofs:'+seed+(studentMode?':student':':teacher');
+var STORE='';
+
+/* ---------------- teacher settings (kept in the link: #seed=N&post=SSS.SAS&cpctc=none) */
+function readSettings(){
+  var h=location.hash,pm=/[#&]post=([A-Za-z.]+)/.exec(h),cm=/[#&]cpctc=(\w+)/.exec(h);
+  return P.normSettings({post:pm?pm[1].toUpperCase().split('.'):null,cpctc:cm?cm[1]:'mix'});
+}
+function settingsKey(){return P.isDefault(settings)?'':':'+settings.post.join('.')+':'+settings.cpctc}
+function hashFor(){var h='seed='+seed;if(settings.post.length<P.POSTULATES.length)h+='&post='+settings.post.join('.');if(settings.cpctc!=='mix')h+='&cpctc='+settings.cpctc;return h}
+function renderSettings(){
+  $('postOpts').innerHTML=P.POSTULATES.map(function(k){return '<label class="opt"><input type="checkbox" name="post" value="'+k+'"'+(settings.post.indexOf(k)>=0?' checked':'')+'> '+k+'</label>'}).join('');
+  document.querySelectorAll('input[name=cpctc]').forEach(function(r){r.checked=r.value===settings.cpctc});
+  var desc=(settings.post.length<P.POSTULATES.length?settings.post.join(', ')+' only':'All five postulates')+' · '+
+    (settings.cpctc==='none'?'triangle congruence only':settings.cpctc==='all'?'every proof ends with CPCTC':'from drag-and-drop to written CPCTC');
+  $('setDesc').textContent='12 proofs · '+desc;
+}
+$('settings').addEventListener('change',function(e){
+  if(e.target.name==='post'){
+    var picked=[].slice.call(document.querySelectorAll('input[name=post]:checked')).map(function(x){return x.value});
+    if(!picked.length){e.target.checked=true;$('setNote').className='note warn';$('setNote').textContent='Keep at least one postulate selected.';return}
+    settings=P.normSettings({post:picked,cpctc:settings.cpctc});
+  }else if(e.target.name==='cpctc')settings=P.normSettings({post:settings.post,cpctc:e.target.value});
+  else return;
+  $('setNote').className='note';$('setNote').textContent='Changes apply right away and are saved in the students\' link below.';
+  history.replaceState(null,'','#'+hashFor());updateShareLink();init();
+});
 
 function save(){try{localStorage.setItem(STORE,JSON.stringify({cur:cur,state:state}))}catch(e){}}
 function load(){try{var s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&s.state&&s.state.length===set.length){state=s.state;cur=s.cur||0;return true}}catch(e){}return false}
 
 function init(){
-  if(!/seed=/.test(location.hash))history.replaceState(null,'','#seed='+seed);
-  set=P.makeSet(seed);STORE='mk-proofs:'+seed+(studentMode?':student':':teacher');
+  if(!/seed=/.test(location.hash))history.replaceState(null,'','#'+hashFor());
+  set=P.isDefault(settings)?P.makeSet(seed):P.makeSet(seed,settings);STORE='mk-proofs:'+seed+settingsKey()+(studentMode?':student':':teacher');
+  renderSettings();
   $('seedLbl').textContent=seed;
   if(!load()){state=set.map(function(p){return {rows:p.rows.map(function(){return {statement:'',reason:''}}),status:'',tries:0}});cur=0}
   render();
@@ -177,6 +221,7 @@ function markSvg(p,T){
     for(var i=0;i<n;i++){var r=20+i*5;var s=[V[0]+r*Math.cos(t1),V[1]+r*Math.sin(t1)],e=[V[0]+r*Math.cos(t1+d),V[1]+r*Math.sin(t1+d)];out.push('<path d="M'+s[0].toFixed(1)+' '+s[1].toFixed(1)+' A'+r+' '+r+' 0 0 '+(d>0?1:0)+' '+e[0].toFixed(1)+' '+e[1].toFixed(1)+'" fill="none" stroke="#2e7d32" stroke-width="2"/>')}}
   function arrow(a,b,n){var A=T(a),B=T(b),m=spot(A,B,0.3),d=[B[0]-A[0],B[1]-A[1]],L=Math.hypot(d[0],d[1]),u=[d[0]/L,d[1]/L],nn=[-u[1],u[0]];
     for(var i=0;i<n;i++){var c=[m[0]+u[0]*(i*8),m[1]+u[1]*(i*8)];out.push('<path d="M'+(c[0]-u[0]*9+nn[0]*7).toFixed(1)+' '+(c[1]-u[1]*9+nn[1]*7).toFixed(1)+' L'+c[0].toFixed(1)+' '+c[1].toFixed(1)+' L'+(c[0]-u[0]*9-nn[0]*7).toFixed(1)+' '+(c[1]-u[1]*9-nn[1]*7).toFixed(1)+'" fill="none" stroke="#7b3fa0" stroke-width="2.4"/>')}}
+  function rightBox(r){var V=T(r[1]),A=T(r[0]),B=T(r[2]);function u(X){var d=[X[0]-V[0],X[1]-V[1]],L=Math.hypot(d[0],d[1]);return [d[0]/L*11,d[1]/L*11]}var a=u(A),b=u(B);out.push('<path d="M'+(V[0]+a[0]).toFixed(1)+' '+(V[1]+a[1]).toFixed(1)+' L'+(V[0]+a[0]+b[0]).toFixed(1)+' '+(V[1]+a[1]+b[1]).toFixed(1)+' L'+(V[0]+b[0]).toFixed(1)+' '+(V[1]+b[1]).toFixed(1)+'" fill="none" stroke="#b23a3a" stroke-width="1.8"/>')}
   p.givens.forEach(function(g){
     if(g.st&&g.st.t==='seg'){segN++;ticks(g.st.a[0],g.st.a[1],segN);ticks(g.st.b[0],g.st.b[1],segN)}
     else if(g.st&&g.st.t==='ang'){angN++;arcs(g.st.a[0],g.st.a[1],g.st.a[2],angN);arcs(g.st.b[0],g.st.b[1],g.st.b[2],angN)}
@@ -185,7 +230,7 @@ function markSvg(p,T){
       if(m.bis){angN++;arcs(m.bis[0],m.bis[1],m.bis[3],angN);arcs(m.bis[3],m.bis[1],m.bis[2],angN)}
       if(m.par){arrow(m.par[0][0],m.par[0][1],1);arrow(m.par[1][0],m.par[1][1],1)}
       if(m.par2){arrow(m.par2[0][0],m.par2[0][1],2);arrow(m.par2[1][0],m.par2[1][1],2)}
-      if(m.right){var V=T(m.right[1]),A=T(m.right[0]),B=T(m.right[2]);function u(X){var d=[X[0]-V[0],X[1]-V[1]],L=Math.hypot(d[0],d[1]);return [d[0]/L*11,d[1]/L*11]}var a=u(A),b=u(B);out.push('<path d="M'+(V[0]+a[0]).toFixed(1)+' '+(V[1]+a[1]).toFixed(1)+' L'+(V[0]+a[0]+b[0]).toFixed(1)+' '+(V[1]+a[1]+b[1]).toFixed(1)+' L'+(V[0]+b[0]).toFixed(1)+' '+(V[1]+b[1]).toFixed(1)+'" fill="none" stroke="#b23a3a" stroke-width="1.8"/>')}
+      if(m.right)rightBox(m.right);if(m.right2)rightBox(m.right2);
     }});
   return out.join('');
 }
@@ -277,8 +322,9 @@ $('prev').onclick=function(){go(cur-1)};
 $('next').onclick=function(){if(cur<set.length-1)go(cur+1);else{$('summary').scrollIntoView({behavior:'smooth'})}};
 $('marks').onchange=function(){state[cur].marks=$('marks').checked;save();render()};
 function go(i){if(i<0||i>=set.length)return;cur=i;save();render();window.scrollTo({top:0,behavior:'smooth'})}
-$('newSet').onclick=function(){seed=Math.floor(Math.random()*900000)+100000;history.replaceState(null,'','#seed='+seed);updateShareLink();init()};
-window.addEventListener('hashchange',function(){var s=Number((location.hash.match(/seed=(\d+)/)||[])[1]);if(s&&s!==seed){seed=s;init()}});
+$('newSet').onclick=function(){seed=Math.floor(Math.random()*900000)+100000;history.replaceState(null,'','#'+hashFor());updateShareLink();init()};
+window.addEventListener('hashchange',function(){var s=Number((location.hash.match(/seed=(\d+)/)||[])[1]),ns=readSettings();
+  if((s&&s!==seed)||settingsKey()!==(P.isDefault(ns)?'':':'+ns.post.join('.')+':'+ns.cpctc)){if(s)seed=s;settings=ns;init()}});
 
 function renderSummary(){
   var done=state.filter(function(s){return s.status==='done'}).length,shown=state.filter(function(s){return s.status==='shown'}).length;
@@ -291,7 +337,7 @@ function renderSummary(){
 /* ---------------- printing */
 function printSet(key){
   if(key&&studentMode)return;
-  var html='<div class="ph">Triangle Congruence Proofs · Set '+seed+(key?' · ANSWER KEY':'')+'</div>'+(key?'':'<div style="margin-bottom:8px">Name: ____________________ &nbsp; Date: __________</div>');
+  var html='<div class="ph">Triangle Congruence Proofs · Set '+seed+(P.isDefault(settings)?'':' ('+settings.post.join(', ')+(settings.cpctc==='none'?'; no CPCTC':settings.cpctc==='all'?'; all CPCTC':'')+')')+(key?' · ANSWER KEY':'')+'</div>'+(key?'':'<div style="margin-bottom:8px">Name: ____________________ &nbsp; Date: __________</div>');
   set.forEach(function(p){
     var model=P.modelRows(p),PT={1:'Fill in the statements (use the statement bank)',2:'Fill in the reasons (use the reason bank)',3:'Statements and reasons (use the banks)',4:'Write the proof (no word bank)',5:'Write a CPCTC proof (no word bank)'};
     html+='<div class="pp"><div class="ph">Proof '+p.n+' · Stage '+p.stage+': '+PT[p.stage]+'</div><div class="row">'+drawFig(p,p.stage<=3,400,330).replace('<svg ','<svg style="width:240px;height:198px" ')+'<div style="flex:1"><div><b>Given:</b> '+p.givens.map(function(g){return esc(g.text)}).join('; ')+'</div><div><b>Prove:</b> '+esc(p.proveText)+'</div>';
@@ -302,7 +348,7 @@ function printSet(key){
   $('printArea').innerHTML=html;window.print();
 }
 $('printWs').onclick=function(){printSet(false)};
-function updateShareLink(){var url=new URL(location.href);url.searchParams.set('student','1');url.hash='seed='+seed;$('shareLink').href=url.href;$('shareLink').textContent=url.href;}
+function updateShareLink(){var url=new URL(location.href);url.searchParams.set('student','1');url.hash=hashFor();$('shareLink').href=url.href;$('shareLink').textContent=url.href;}
 updateShareLink();
 window.addEventListener('hashchange',updateShareLink);
 $('printKey').onclick=function(){printSet(true)};
