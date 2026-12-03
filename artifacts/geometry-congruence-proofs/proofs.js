@@ -125,6 +125,25 @@
     return T;
   };
 
+  /* Right kite (HL): B and D lie on the circle with diameter AC, D is the reflection of B over AC,
+     so angles ABC and ADC are right angles and AB = AD. */
+  TEMPLATES.kiteHL = function (r) {
+    var c, th, P;
+    for (var i = 0; i < 200; i++) {
+      c = r.range(6, 8); th = r.range(28, 62);
+      if (Math.abs(th - 45) > 7) break;
+    }
+    var t = th * Math.PI / 180, ab = c * Math.cos(t);
+    P = { A: [0, 0], C: [c, 0], B: [ab * Math.cos(t), ab * Math.sin(t)], D: [ab * Math.cos(t), -ab * Math.sin(t)] };
+    var T = { name: 'kite', points: P, segs: [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['A', 'C']], tri: [['A', 'B', 'C'], ['A', 'D', 'C']] };
+    var rt = { t: 'right', a: ['A', 'B', 'C'], b: ['A', 'D', 'C'] }, sAB = { t: 'seg', a: ['A', 'B'], b: ['A', 'D'] };
+    T.givens = [{ st: rt, mark: { right: ['A', 'B', 'C'], right2: ['A', 'D', 'C'] } }, { st: sAB }];
+    T.facts = [[rt, 'given'], [{ t: 'seg', a: ['A', 'C'], b: ['A', 'C'] }, 'reflexive'], [sAB, 'given']];
+    T.post = 'HL';
+    T.cpctc = [{ t: 'seg', a: ['B', 'C'], b: ['D', 'C'] }, { t: 'ang', a: ['B', 'A', 'C'], b: ['D', 'A', 'C'] }, { t: 'ang', a: ['B', 'C', 'A'], b: ['D', 'C', 'A'] }];
+    return T;
+  };
+
   /* Bowtie: segments AD and BE cross at M; D and E are the images of A and B under a half-turn about M. */
   TEMPLATES.bowtie = function (r, v) {
     var P;
@@ -165,6 +184,7 @@
     if (v === 'SAS') { T.givens = [p1, { st: sAB }]; T.facts = [[sAB, 'given'], [ai1, 'altint'], [refl, 'reflexive']]; }
     if (v === 'ASA') { T.givens = [p1, p2]; T.facts = [[ai1, 'altint'], [refl, 'reflexive'], [ai2, 'altint']]; }
     if (v === 'SSS') { T.givens = [{ st: sAB }, { st: sBC }]; T.facts = [[sAB, 'given'], [sBC, 'given'], [refl, 'reflexive']]; }
+    if (v === 'AAS') { var aB = { t: 'ang', a: ['A', 'B', 'C'], b: ['C', 'D', 'A'] }; T.givens = [p1, { st: aB }]; T.facts = [[ai1, 'altint'], [aB, 'given'], [refl, 'reflexive']]; }
     T.post = v;
     T.cpctc = [{ t: 'ang', a: ['A', 'B', 'C'], b: ['C', 'D', 'A'] }, sBC, ai2, sAB];
     return T;
@@ -183,6 +203,7 @@
     if (v === 'SAS') { T.givens = [{ st: sAB }, { txt: 'AD bisects ' + SYM.ang + 'BAC', mark: { bis: ['B', 'A', 'C', 'D'] } }]; T.facts = [[sAB, 'given'], [bis, 'bisector'], [refl, 'reflexive']]; }
     if (v === 'SAS2') { T.givens = [perp, mid]; T.facts = [[sBD, 'midpoint'], [rt, 'perp|rightcong'], [refl, 'reflexive']]; v = 'SAS'; }
     if (v === 'HL') { T.givens = [perp, { st: sAB }]; T.facts = [[{ t: 'right', a: ['A', 'D', 'B'], b: ['A', 'D', 'C'] }, 'perp'], [sAB, 'given'], [refl, 'reflexive']]; }
+    if (v === 'AAS') { var base = { t: 'ang', a: ['A', 'B', 'D'], b: ['A', 'C', 'D'] }; T.givens = [{ st: base }, { txt: 'AD bisects ' + SYM.ang + 'BAC', mark: { bis: ['B', 'A', 'C', 'D'] } }]; T.facts = [[base, 'given'], [bis, 'bisector'], [refl, 'reflexive']]; }
     T.post = v;
     T.cpctc = [{ t: 'ang', a: ['A', 'B', 'D'], b: ['A', 'C', 'D'] }, sBD, bis];
     return T;
@@ -224,8 +245,25 @@
     if (v === 'SAS') { T.givens = [gAB, pA, { st: sAE }]; T.facts = [[sAC, 'segadd'], [cA, 'corresp'], [sAE, 'given']]; }
     if (v === 'ASA') { T.givens = [gAB, pA, pC]; T.facts = [[cA, 'corresp'], [sAC, 'segadd'], [cC, 'corresp']]; }
     if (v === 'SSS') { T.givens = [gAB, { st: sAE }, { st: sCE }]; T.facts = [[sAE, 'given'], [sCE, 'given'], [sAC, 'segadd']]; }
+    var aE = { t: 'ang', a: ['A', 'E', 'C'], b: ['B', 'F', 'D'] };
+    if (v === 'AAS') { T.givens = [gAB, pA, { st: aE }]; T.facts = [[cA, 'corresp'], [aE, 'given'], [sAC, 'segadd']]; }
     T.post = v;
-    T.cpctc = [sCE, cC, { t: 'ang', a: ['A', 'E', 'C'], b: ['B', 'F', 'D'] }, sAE];
+    T.cpctc = [sCE, cC, aE, sAE];
+    return T;
+  };
+
+  /* Right triangles slid along a line (HL): A, B, C, D in order with AB = CD; AE and BF stand
+     perpendicular to the line with AE = BF, so triangle BDF is triangle ACE translated. */
+  TEMPLATES.slideHL = function (r) {
+    var t = r.range(1.6, 2.4), c = r.range(4.2, 5.4), ey = r.range(2.6, 3.6);
+    var P = { A: [0, 0], B: [t, 0], C: [c, 0], D: [c + t, 0], E: [0, ey], F: [t, ey] };
+    var T = { name: 'slide', points: P, segs: [['A', 'D'], ['A', 'E'], ['E', 'C'], ['B', 'F'], ['F', 'D']], tri: [['A', 'C', 'E'], ['B', 'D', 'F']] };
+    var rt = { t: 'right', a: ['E', 'A', 'C'], b: ['F', 'B', 'D'] };
+    var sAC = { t: 'seg', a: ['A', 'C'], b: ['B', 'D'] }, sCE = { t: 'seg', a: ['C', 'E'], b: ['D', 'F'] };
+    T.givens = [{ st: { t: 'seg', a: ['A', 'B'], b: ['C', 'D'] } }, { st: rt, mark: { right: ['E', 'A', 'C'], right2: ['F', 'B', 'D'] } }, { st: sCE }];
+    T.facts = [[rt, 'given'], [sAC, 'segadd'], [sCE, 'given']];
+    T.post = 'HL';
+    T.cpctc = [{ t: 'seg', a: ['A', 'E'], b: ['B', 'F'] }, { t: 'ang', a: ['E', 'C', 'A'], b: ['F', 'D', 'B'] }, { t: 'ang', a: ['A', 'E', 'C'], b: ['B', 'F', 'D'] }];
     return T;
   };
 
@@ -272,8 +310,59 @@
     return s.replace(/[A-Z]/g, function (ch) { return L[ch] || ch; });
   }
 
-  function makeProof(index, seed) {
-    var spec = PLAN[index];
+  /* Every figure/postulate pair the generator can build (SAS2 is the isosceles SAS proof from a perpendicular
+     bisector). Used when a teacher limits the postulates; the default set still follows PLAN exactly. */
+  var CATALOG = [
+    ['kite', 'SSS'], ['para', 'SSS'], ['iso', 'SSS'], ['slide', 'SSS'],
+    ['bowtie', 'SAS'], ['iso', 'SAS'], ['iso', 'SAS2'], ['kite', 'SAS'], ['para', 'SAS'], ['shared', 'SAS'], ['slide', 'SAS'],
+    ['para', 'ASA'], ['kite', 'ASA'], ['bowtie', 'ASA'], ['slide', 'ASA'],
+    ['bowtie', 'AAS'], ['kite', 'AAS'], ['para', 'AAS'], ['slide', 'AAS'], ['iso', 'AAS'],
+    ['iso', 'HL'], ['kiteHL', 'HL'], ['slideHL', 'HL']
+  ];
+  var CPCTC_MODES = ['mix', 'none', 'all'];
+  function postOf(choice) { return choice[1] === 'SAS2' ? 'SAS' : choice[1]; }
+
+  /* settings: { post: ['SSS','SAS',...], cpctc: 'mix' | 'none' | 'all' }. Missing or invalid values mean the default. */
+  function normSettings(s) {
+    s = s || {};
+    var post = (s.post || POSTULATES).filter(function (p, i, a) { return POSTULATES.indexOf(p) >= 0 && a.indexOf(p) === i; });
+    if (!post.length) post = POSTULATES.slice();
+    post.sort(function (a, b) { return POSTULATES.indexOf(a) - POSTULATES.indexOf(b); });
+    return { post: post, cpctc: CPCTC_MODES.indexOf(s.cpctc) >= 0 ? s.cpctc : 'mix' };
+  }
+  function isDefault(s) { return s.post.length === POSTULATES.length && s.cpctc === 'mix'; }
+
+  /* One spec per proof: {stage, cpctc, opts}. Limited postulates: spread the proofs evenly over the chosen
+     postulates and, within each, over the different figures. */
+  function planFor(seed, settings) {
+    var s = normSettings(settings), allPost = s.post.length === POSTULATES.length;
+    var r = rng(seed * 2654435 + 977 + s.post.join('').length * 131);
+    var useP = {}, useF = {};
+    return PLAN.map(function (spec) {
+      var cp = s.cpctc === 'mix' ? !!spec.cpctc : s.cpctc === 'all';
+      var stage = spec.stage;
+      if (cp && stage === 4) stage = 5;
+      if (!cp && stage === 5) stage = 4;
+      var opts = spec.opts;
+      if (!allPost) {
+        var least = Math.min.apply(null, s.post.map(function (p) { return useP[p] || 0; }));
+        var post = r.pick(s.post.filter(function (p) { return (useP[p] || 0) === least; }));
+        var figs = CATALOG.filter(function (c) { return postOf(c) === post; });
+        var lf = Math.min.apply(null, figs.map(function (c) { return useF[c.join()] || 0; }));
+        var choice = r.pick(figs.filter(function (c) { return (useF[c.join()] || 0) === lf; }));
+        useP[post] = (useP[post] || 0) + 1; useF[choice.join()] = (useF[choice.join()] || 0) + 1;
+        opts = [choice];
+      }
+      return { stage: stage, cpctc: cp, opts: opts };
+    });
+  }
+
+  function makeProof(index, seed, settings) {
+    var spec = settings ? planFor(seed, settings)[index] : PLAN[index];
+    return buildProof(index, seed, spec);
+  }
+
+  function buildProof(index, seed, spec) {
     var r = rng(seed * 1009 + index * 7919 + 17);
     var choice = r.pick(spec.opts);
     var T = TEMPLATES[choice[0]](r, choice[1]);
@@ -282,9 +371,9 @@
     var rotated = rotateAll(T.points, r);
     Object.keys(rotated).forEach(function (k) { pts[L[k]] = rotated[k]; });
     var givens = T.givens.map(function (g) {
-      if (g.st) return { text: show(g.st, L), st: mapSt(g.st, L) };
       var m = {};
       if (g.mark) Object.keys(g.mark).forEach(function (k) { m[k] = JSON.parse(JSON.stringify(g.mark[k]), function (kk, val) { return typeof val === 'string' && L[val] ? L[val] : val; }); });
+      if (g.st) return g.mark ? { text: show(g.st, L), st: mapSt(g.st, L), mark: m } : { text: show(g.st, L), st: mapSt(g.st, L) };
       return { text: txtMap(g.txt, L), mark: m };
     });
     var rows = T.facts.map(function (f) { return { st: mapSt(f[0], L), reasons: f[1].split('|') }; });
@@ -293,6 +382,14 @@
     var prove = triSt, cp = null;
     if (spec.cpctc) {
       cp = mapSt(r.pick(T.cpctc), L);
+      /* never ask students to "prove" a pair that is already a Given or a support row */
+      var tmp = { points: pts }, known = {};
+      rows.forEach(function (row) { if (row.st.t !== 'tri') known[factKey(row.st, tmp)] = 1; });
+      givens.forEach(function (g) { if (g.st) known[factKey(g.st, tmp)] = 1; });
+      if (known[factKey(cp, tmp)]) {
+        var fresh = T.cpctc.map(function (c) { return mapSt(c, L); }).filter(function (c) { return !known[factKey(c, tmp)]; });
+        if (fresh.length) cp = r.pick(fresh);
+      }
       rows.push({ st: cp, reasons: ['cpctc'] });
       prove = cp;
     }
@@ -305,9 +402,10 @@
     return proof;
   }
 
-  function makeSet(seed) {
+  function makeSet(seed, settings) {
+    var plan = settings ? planFor(seed, settings) : PLAN;
     var out = [];
-    for (var i = 0; i < PLAN.length; i++) out.push(makeProof(i, seed));
+    for (var i = 0; i < plan.length; i++) out.push(buildProof(i, seed, plan[i]));
     return out;
   }
 
@@ -561,7 +659,8 @@
   }
 
   var API = { rng: rng, makeSet: makeSet, makeProof: makeProof, check: check, modelRows: modelRows, show: show, parseStatement: parseStatement,
-    reasonKey: reasonKey, isTrue: isTrue, REASONS: REASONS, STAGES: STAGES, PLAN: PLAN, TEMPLATES: TEMPLATES, normText: normText };
+    reasonKey: reasonKey, isTrue: isTrue, REASONS: REASONS, STAGES: STAGES, PLAN: PLAN, TEMPLATES: TEMPLATES, normText: normText,
+    POSTULATES: POSTULATES, CATALOG: CATALOG, CPCTC_MODES: CPCTC_MODES, normSettings: normSettings, isDefault: isDefault, planFor: planFor };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.MK_PROOFS = API;
 })(typeof window !== 'undefined' ? window : globalThis);

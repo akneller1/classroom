@@ -101,15 +101,36 @@ function postulateOf(rows, tri, pt) {   // own classifier using measured parts
   return '?';
 }
 
-for (let seed = 1; seed <= N; seed++) {
-  const set = P.makeSet(seed);
-  if (set.length < 10) errors.push(`seed ${seed}: only ${set.length} proofs`);
+/* Teacher settings to test: the default, each postulate alone, a few subsets, and the three CPCTC modes. */
+const CONFIGS = [null];
+P.POSTULATES.forEach(p => CONFIGS.push({ post: [p], cpctc: 'mix' }));
+[['SSS', 'SAS'], ['ASA', 'AAS'], ['SAS', 'HL'], ['SSS', 'ASA', 'HL']].forEach(post => CONFIGS.push({ post, cpctc: 'mix' }));
+['none', 'all'].forEach(c => { CONFIGS.push({ post: P.POSTULATES.slice(), cpctc: c }); CONFIGS.push({ post: ['HL'], cpctc: c }); CONFIGS.push({ post: ['SAS', 'AAS'], cpctc: c }); });
+const perConfig = Math.max(20, Math.round(N / 4));
+// default settings object gives the same sets as no settings (shared links keep working)
+for (let seed = 1; seed <= 50; seed++) if (JSON.stringify(P.makeSet(seed)) !== JSON.stringify(P.makeSet(seed, { cpctc: 'mix' }))) errors.push(`seed ${seed}: default settings change the set`);
+
+CONFIGS.forEach(cfg => {
+ const label = cfg ? `[${cfg.post.join(',')} cpctc=${cfg.cpctc}] ` : '';
+ const seeds = cfg ? perConfig : N;
+ for (let seed = 1; seed <= seeds; seed++) {
+  const set = cfg ? P.makeSet(seed, cfg) : P.makeSet(seed);
+  if (set.length < 10) errors.push(`${label}seed ${seed}: only ${set.length} proofs`);
   const stages = set.map(p => p.stage);
-  if (stages.join('') !== [...stages].sort().join('')) errors.push(`seed ${seed}: stages not increasing`);
-  if (!set.slice(-2).every(p => p.cpctc)) errors.push(`seed ${seed}: last two proofs are not CPCTC`);
+  if (stages.join('') !== [...stages].sort().join('')) errors.push(`${label}seed ${seed}: stages not increasing`);
+  const mode = cfg ? cfg.cpctc : 'mix';
+  if (mode === 'mix' && !set.slice(-2).every(p => p.cpctc)) errors.push(`${label}seed ${seed}: last two proofs are not CPCTC`);
+  if (mode === 'none' && set.some(p => p.cpctc || p.stage === 5)) errors.push(`${label}seed ${seed}: CPCTC proof in a no-CPCTC set`);
+  if (mode === 'all' && set.some(p => !p.cpctc)) errors.push(`${label}seed ${seed}: proof without CPCTC in an all-CPCTC set`);
+  if (cfg) {
+    const used = new Set(set.map(p => p.postulate));
+    set.forEach(p => { if (!cfg.post.includes(p.postulate)) errors.push(`${label}seed ${seed} proof ${p.n}: ${p.postulate} not selected`); });
+    cfg.post.forEach(p => { if (!used.has(p)) errors.push(`${label}seed ${seed}: selected ${p} never used`); });
+    if (cfg.post.length === 1 && new Set(set.map(p => p.template)).size < 3) errors.push(`${label}seed ${seed}: fewer than 3 different figures`);
+  }
   set.forEach(proof => {
     proofs++;
-    const id = `seed ${seed} proof ${proof.n}`;
+    const id = `${label}seed ${seed} proof ${proof.n}`;
     const pt = proof.points, labels = Object.keys(pt);
     tally[proof.template + ' ' + proof.postulate + (proof.cpctc ? ' +CPCTC' : '')] = (tally[proof.template + ' ' + proof.postulate + (proof.cpctc ? ' +CPCTC' : '')] || 0) + 1;
     if (new Set(labels).size !== labels.length) errors.push(id + ': repeated labels');
@@ -173,8 +194,15 @@ for (let seed = 1; seed <= N; seed++) {
       if (model.some(r => proof.stage !== 2 && !proof.bank.statements.includes(r.statement))) errors.push(id + ': statement bank missing a needed statement');
       if (model.some(r => proof.stage !== 1 && !proof.bank.reasons.includes(r.reason))) errors.push(id + ': reason bank missing a needed reason');
     }
+    // the CPCTC statement must not already be a Given or a support row
+    if (proof.cpctc) {
+      const last = model[nSup + 1].statement, lp = parse(last);
+      const same = (x, y) => x && y && x.t === y.t && ((x.t === 'seg' && [[...x.a].sort().join(''), [...x.b].sort().join('')].sort().join() === [[...y.a].sort().join(''), [...y.b].sort().join('')].sort().join()) || (x.t === 'ang' && ((sameAngle(x.a, y.a, pt) && sameAngle(x.b, y.b, pt)) || (sameAngle(x.a, y.b, pt) && sameAngle(x.b, y.a, pt)))));
+      if (proof.givens.some(g => same(parse(g.text), lp)) || parsed.slice(0, nSup).some(s => same(s, lp))) errors.push(`${id}: CPCTC proves something already known: ${last}`);
+    }
   });
-}
+ }
+});
 function isCorresponding(s, tri, pt) {
   if (s.t === 'seg') return [[0, 1], [1, 2], [0, 2]].some(([i, j]) => { const a = [tri.a[i], tri.a[j]].sort().join(''), b = [tri.b[i], tri.b[j]].sort().join(''), x = [...s.a].sort().join(''), y = [...s.b].sort().join(''); return (x === a && y === b) || (x === b && y === a); });
   return [0, 1, 2].some(i => { const o = [0, 1, 2].filter(j => j !== i); const pa = [tri.a[o[0]], tri.a[i], tri.a[o[1]]], pb = [tri.b[o[0]], tri.b[i], tri.b[o[1]]]; return (sameAngle(s.a, pa, pt) && sameAngle(s.b, pb, pt)) || (sameAngle(s.a, pb, pt) && sameAngle(s.b, pa, pt)); });
@@ -189,7 +217,7 @@ one.forEach(p => {
   if (!P.check(p, rows).ok) errors.push(`typed variants rejected for set 12345 proof ${p.n}: ${JSON.stringify(rows)}`);
 });
 
-console.log(`Checked ${proofs} proofs (${N} sets), ${mutations} mutations, ${distractors} bank distractors.`);
+console.log(`Checked ${proofs} proofs (${CONFIGS.length} settings), ${mutations} mutations, ${distractors} bank distractors.`);
 console.log(Object.entries(tally).sort().map(([k, v]) => `  ${k}: ${v}`).join('\n'));
 if (errors.length) { console.log(`FAIL ${errors.length} problems`); errors.slice(0, 400).forEach(e => console.log(' - ' + e)); process.exit(1); }
 console.log('PASS: givens, diagrams, model proofs, postulates, CPCTC, distractors and mutations verified independently.');
