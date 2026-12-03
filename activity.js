@@ -66,11 +66,19 @@
   original.setAttribute('aria-label', original.textContent + ' (opens in a new tab)');
   original.hidden = studentFocus;
   var linkTypes = Array.isArray(match.type) ? match.type : [match.type || ''];
-  var allowStudentLink = linkTypes.some(function (type) { return /^(game|study guide)$/i.test(type); }) || /flashcards|cheat.sheet|study.guide/i.test(match.path+' '+(match.title||''));
+  var proofsSetup = /^artifacts\/geometry-congruence-proofs\/index\.html$/.test(match.path);
+  var allowStudentLink = proofsSetup || linkTypes.some(function (type) { return /^(game|study guide)$/i.test(type); }) || /flashcards|cheat.sheet|study.guide/i.test(match.path+' '+(match.title||''));
   if (!studentFocus && allowStudentLink && shareableActivity(match)) {
     var share = document.getElementById('share-student');
     share.hidden = false;
+    if (proofsSetup) share.textContent = 'Set up student link';
     share.addEventListener('click', function () {
+      /* The proofs activity has its own panel for choosing what students practice. */
+      if (proofsSetup) {
+        var f = content.querySelector('iframe');
+        try { if (f && f.contentWindow && f.contentWindow.MK_PROOFS_SHARE) { f.contentWindow.MK_PROOFS_SHARE(); return; } } catch (e) {}
+        var setup = new URL(match.path, window.location.href); setup.searchParams.set('share', '1'); window.location.href = setup.href; return;
+      }
       if (window.TeacherGameShare && window.TeacherGameShare.supports(match.path)) { window.TeacherGameShare.open(match.path); return; }
       var url = new URL(match.path, window.location.href);
       if (/\.html(?:[?#]|$)/i.test(match.path)) url.searchParams.set('student', '1');

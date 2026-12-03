@@ -64,7 +64,7 @@
       button.type = 'button';
       button.className = 'btn btn-ghost share-student';
       /* Games that need skills chosen first open a setup page; say so instead of promising a copy. */
-      var opensSetup = /^(artifacts\/postit-games\/|worksheet-generator\/asteroid-blaster\.html\?)/i.test(path);
+      var opensSetup = /^(artifacts\/postit-games\/|worksheet-generator\/asteroid-blaster\.html\?|artifacts\/geometry-congruence-proofs\/index\.html$)/i.test(path);
       button.textContent = opensSetup ? 'Set up student link' : 'Copy student link';
       button.setAttribute('aria-label', (opensSetup ? 'Set up student link for ' : 'Copy student link for ') +
         (card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : 'activity'));
@@ -86,6 +86,12 @@
           var postitUrl = new URL(path, window.location.href);
           postitUrl.searchParams.set('share', '1');
           window.location.href = postitUrl.href;
+          return;
+        }
+        if (/^artifacts\/geometry-congruence-proofs\/index\.html$/.test(path)) {
+          var proofsUrl = new URL(path, window.location.href);
+          proofsUrl.searchParams.set('share', '1');
+          window.location.href = proofsUrl.href;
           return;
         }
         if (/^worksheet-generator\/asteroid-blaster\.html\?/i.test(path)) {
