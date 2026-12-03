@@ -53,11 +53,20 @@ tr.good td{background:#effaf2}tr.badrow td{background:#fdf0ef}
 .settings{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-start}
 .settings fieldset{border:0;margin:0;padding:0;min-width:0}.settings legend{font-weight:700;color:var(--navy);padding:0;margin-bottom:6px}
 .settings .opts{display:flex;flex-wrap:wrap;gap:6px}
+.settings[hidden]{display:none}
 .settings .opt{display:inline-flex;align-items:center;gap:6px;border:1px solid #9fb0c8;border-radius:8px;padding:6px 10px;background:#fff;cursor:pointer;font-size:.95rem}
 .settings .opt:has(input:checked){background:#eef3fa;border-color:var(--navy)}
 .settings .note{flex-basis:100%;font-size:.85rem;color:#4a5568;margin:0}
 .settings .note.warn{color:var(--bad)}
-.teacher{margin-top:18px}.teacher input{padding:7px 9px;border:1px solid #bbb;border-radius:8px;width:110px}
+.teacher{margin-top:18px}
+dialog#shareDlg{width:min(760px,94vw);border:0;border-radius:16px;padding:0;box-shadow:0 18px 70px rgba(0,0,0,.35);color:var(--ink)}
+dialog#shareDlg::backdrop{background:rgba(10,22,38,.6)}
+.dlg-head{background:var(--navy);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:5px solid var(--teal)}
+.dlg-head h2{margin:0;font-size:1.25rem}.dlg-head .btn{padding:4px 10px}
+.dlg-body{padding:16px 18px;display:grid;gap:14px}
+.dlg-body .settings{margin:0;padding:0;box-shadow:none}
+.linkrow{display:flex;gap:8px;flex-wrap:wrap}.linkrow input{flex:1;min-width:240px;padding:9px;border:1px solid #9fb0c8;border-radius:8px;font-size:.9rem}
+.copied{color:var(--ok);font-weight:600;align-self:center}.teacher input{padding:7px 9px;border:1px solid #bbb;border-radius:8px;width:110px}
 #printArea{display:none}
 @media (max-width:860px){.grid,.banks{grid-template-columns:1fr}}
 @media print{
@@ -74,19 +83,20 @@ tr.good td{background:#effaf2}tr.badrow td{background:#fdf0ef}
   <div><div class="kicker">Geometry · Triangle Congruence</div><h1>Triangle Congruence Proofs</h1>
   <div class="setcode">Set <span id="seedLbl"></span> · <span id="setDesc">12 proofs from drag-and-drop to written CPCTC</span></div></div>
   <div class="tools">
+    <button class="btn light" id="shareBtn">📋 Copy student link</button>
     <button class="btn light" id="newSet">↻ New set</button>
     <button class="btn light" id="printWs">🖨 Print worksheet</button>
   </div>
 </header>
 
 <section class="card settings" id="settings" aria-label="Teacher settings">
-  <fieldset><legend>Postulates and theorems to include</legend><div class="opts" id="postOpts"></div></fieldset>
+  <fieldset><legend id="postLegend">Postulates and theorems to include</legend><div class="opts" id="postOpts"></div></fieldset>
   <fieldset><legend>CPCTC</legend><div class="opts">
     <label class="opt"><input type="radio" name="cpctc" value="mix"> Some proofs (last proofs use CPCTC)</label>
     <label class="opt"><input type="radio" name="cpctc" value="none"> None: prove the triangles congruent only</label>
     <label class="opt"><input type="radio" name="cpctc" value="all"> Every proof ends with CPCTC</label>
   </div></fieldset>
-  <p class="note" id="setNote">Changes apply right away and are saved in the students' link below.</p>
+  <p class="note" id="setNote">These change the set on this page. To choose what students practice, use 📋 Copy student link.</p>
 </section>
 
 <nav class="progress" id="progress" aria-label="Proofs"></nav>
@@ -123,17 +133,43 @@ tr.good td{background:#effaf2}tr.badrow td{background:#fdf0ef}
 
 <section class="card teacher">
   <b>Teacher resources</b> <span class="small">Print the answer key or share this set with students.</span>
-  <div id="tlinks" style="margin-top:8px"><button class="btn" id="printKey">🖨 Print answer key</button> <span class="small">Students' link: <a id="shareLink"></a></span></div>
+  <div id="tlinks" style="margin-top:8px"><button class="btn" id="printKey">🖨 Print answer key</button> <button class="btn" id="shareBtn2">📋 Copy student link</button></div>
 </section>
+
+<dialog id="shareDlg" aria-labelledby="shareTitle">
+  <div class="dlg-head"><h2 id="shareTitle">Student link: choose what to practice</h2><button class="btn light" id="shareClose" type="button">Close ✕</button></div>
+  <div class="dlg-body">
+    <div class="settings" id="shareSettings">
+      <fieldset><legend>Postulates and theorems to practice</legend><div class="opts" id="sPost"></div></fieldset>
+      <fieldset><legend>CPCTC</legend><div class="opts">
+        <label class="opt"><input type="radio" name="sCpctc" value="mix"> Some proofs (last proofs use CPCTC)</label>
+        <label class="opt"><input type="radio" name="sCpctc" value="none"> None: prove the triangles congruent only</label>
+        <label class="opt"><input type="radio" name="sCpctc" value="all"> Every proof ends with CPCTC</label>
+      </div></fieldset>
+      <fieldset><legend>Proof set</legend><div class="opts">
+        <label class="opt"><input type="radio" name="sSeed" value="same" checked> Every student gets <span id="sSeedLbl"></span>, so the answer key matches</label>
+        <label class="opt"><input type="radio" name="sSeed" value="each"> Each student gets a different set</label>
+      </div></fieldset>
+      <fieldset><legend>Student choice</legend><div class="opts">
+        <label class="opt"><input type="checkbox" id="sChoose" checked> Let students change these options themselves</label>
+      </div></fieldset>
+      <p class="note warn" id="sWarn" hidden>Keep at least one postulate selected.</p>
+    </div>
+    <div class="linkrow"><input id="sLink" readonly aria-label="Student link"><button class="btn primary" id="sCopy" type="button">📋 Copy student link</button><a class="btn" id="sPreview" target="_blank" rel="noopener">Preview as student ↗</a><span class="copied" id="sCopied" hidden>Copied!</span></div>
+  </div>
+</dialog>
 <div id="printArea"></div>
 </div>
-<script src="proofs.js"></script>
+<script src="proofs.js?v=share-20261203"></script>
 <script>
 (function(){
 'use strict';
 var P=window.MK_PROOFS, $=function(id){return document.getElementById(id)};
 var studentMode=new URLSearchParams(location.search).get('student')==='1';
-if(studentMode){document.querySelector('.teacher').hidden=true;$('settings').hidden=true;$('showAns').hidden=true;}
+/* students choose what to practice unless the teacher's link locks the options (#...&lock=1) */
+var studentLocked=studentMode&&/[#&]lock=1(?:&|$)/.test(location.hash);
+if(studentMode){document.querySelector('.teacher').hidden=true;$('settings').hidden=studentLocked;$('showAns').hidden=true;$('shareBtn').hidden=true;
+  $('postLegend').textContent='Postulates and theorems to practice';$('setNote').textContent='Choose what you want to practice. Your proofs change right away.';}
 var seed=Number((location.hash.match(/seed=(\d+)/)||[])[1])||Math.floor(Math.random()*900000)+100000;
 var settings=readSettings();
 var set, cur=0, state=[], sel=null, lastFocus=null;
@@ -145,7 +181,8 @@ function readSettings(){
   return P.normSettings({post:pm?pm[1].toUpperCase().split('.'):null,cpctc:cm?cm[1]:'mix'});
 }
 function settingsKey(){return P.isDefault(settings)?'':':'+settings.post.join('.')+':'+settings.cpctc}
-function hashFor(){var h='seed='+seed;if(settings.post.length<P.POSTULATES.length)h+='&post='+settings.post.join('.');if(settings.cpctc!=='mix')h+='&cpctc='+settings.cpctc;return h}
+function hashOf(sd,st,lock){var h=sd?'seed='+sd:'';function add(x){h+=(h?'&':'')+x}if(st.post.length<P.POSTULATES.length)add('post='+st.post.join('.'));if(st.cpctc!=='mix')add('cpctc='+st.cpctc);if(lock)add('lock=1');return h}
+function hashFor(){return hashOf(seed,settings,studentLocked)}
 function renderSettings(){
   $('postOpts').innerHTML=P.POSTULATES.map(function(k){return '<label class="opt"><input type="checkbox" name="post" value="'+k+'"'+(settings.post.indexOf(k)>=0?' checked':'')+'> '+k+'</label>'}).join('');
   document.querySelectorAll('input[name=cpctc]').forEach(function(r){r.checked=r.value===settings.cpctc});
@@ -160,8 +197,8 @@ $('settings').addEventListener('change',function(e){
     settings=P.normSettings({post:picked,cpctc:settings.cpctc});
   }else if(e.target.name==='cpctc')settings=P.normSettings({post:settings.post,cpctc:e.target.value});
   else return;
-  $('setNote').className='note';$('setNote').textContent='Changes apply right away and are saved in the students\' link below.';
-  history.replaceState(null,'','#'+hashFor());updateShareLink();init();
+  $('setNote').className='note';$('setNote').textContent=studentMode?'Choose what you want to practice. Your proofs change right away.':'These change the set on this page. To choose what students practice, use 📋 Copy student link.';
+  history.replaceState(null,'','#'+hashFor());init();
 });
 
 function save(){try{localStorage.setItem(STORE,JSON.stringify({cur:cur,state:state}))}catch(e){}}
@@ -322,7 +359,7 @@ $('prev').onclick=function(){go(cur-1)};
 $('next').onclick=function(){if(cur<set.length-1)go(cur+1);else{$('summary').scrollIntoView({behavior:'smooth'})}};
 $('marks').onchange=function(){state[cur].marks=$('marks').checked;save();render()};
 function go(i){if(i<0||i>=set.length)return;cur=i;save();render();window.scrollTo({top:0,behavior:'smooth'})}
-$('newSet').onclick=function(){seed=Math.floor(Math.random()*900000)+100000;history.replaceState(null,'','#'+hashFor());updateShareLink();init()};
+$('newSet').onclick=function(){seed=Math.floor(Math.random()*900000)+100000;history.replaceState(null,'','#'+hashFor());init()};
 window.addEventListener('hashchange',function(){var s=Number((location.hash.match(/seed=(\d+)/)||[])[1]),ns=readSettings();
   if((s&&s!==seed)||settingsKey()!==(P.isDefault(ns)?'':':'+ns.post.join('.')+':'+ns.cpctc)){if(s)seed=s;settings=ns;init()}});
 
@@ -348,12 +385,46 @@ function printSet(key){
   $('printArea').innerHTML=html;window.print();
 }
 $('printWs').onclick=function(){printSet(false)};
-function updateShareLink(){var url=new URL(location.href);url.searchParams.set('student','1');url.hash=hashFor();$('shareLink').href=url.href;$('shareLink').textContent=url.href;}
-updateShareLink();
-window.addEventListener('hashchange',updateShareLink);
+/* ---------------- share dialog: the teacher picks what students practice, then copies the link */
+var share=null;
+function openShare(){
+  if(studentMode)return;
+  share={post:settings.post.slice(),cpctc:settings.cpctc};
+  $('sPost').innerHTML=P.POSTULATES.map(function(k){return '<label class="opt"><input type="checkbox" name="sPost" value="'+k+'"'+(share.post.indexOf(k)>=0?' checked':'')+'> '+k+'</label>'}).join('');
+  document.querySelectorAll('input[name=sCpctc]').forEach(function(r){r.checked=r.value===share.cpctc});
+  $('sSeedLbl').textContent='set '+seed;$('sWarn').hidden=true;$('sCopied').hidden=true;
+  updateShare();
+  var d=$('shareDlg');if(d.showModal)d.showModal();else d.setAttribute('open','');
+}
+function studentLink(){
+  var st=P.normSettings(share),same=document.querySelector('input[name=sSeed]:checked').value==='same';
+  var url=new URL(location.href);url.search='';url.searchParams.set('student','1');
+  var h=hashOf(same?seed:0,st,!$('sChoose').checked);url.hash=h;if(!h)url.hash='';
+  return url.href;
+}
+function updateShare(){var href=studentLink();$('sLink').value=href;$('sPreview').href=href;$('sCopied').hidden=true}
+$('shareSettings').addEventListener('change',function(e){
+  if(e.target.name==='sPost'){
+    var picked=[].slice.call(document.querySelectorAll('input[name=sPost]:checked')).map(function(x){return x.value});
+    if(!picked.length){e.target.checked=true;$('sWarn').hidden=false;return}
+    $('sWarn').hidden=true;share.post=picked;
+  }else if(e.target.name==='sCpctc')share.cpctc=e.target.value;
+  updateShare();
+});
+$('sCopy').onclick=function(){
+  var v=$('sLink').value;function done(){$('sCopied').hidden=false}function manual(){$('sLink').focus();$('sLink').select()}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done,manual);else manual();
+};
+$('shareClose').onclick=function(){$('shareDlg').close()};
+$('shareDlg').addEventListener('click',function(e){if(e.target===this)this.close()});
+$('shareBtn').onclick=openShare;$('shareBtn2').onclick=openShare;
+window.MK_PROOFS_SHARE=openShare;   /* used by the site's activity viewer */
 $('printKey').onclick=function(){printSet(true)};
 
 init();
+if(!studentMode&&new URLSearchParams(location.search).get('share')==='1'){
+  var u=new URL(location.href);u.searchParams.delete('share');history.replaceState(null,'',u.href);openShare();
+}
 })();
 </script>
 </body></html>
