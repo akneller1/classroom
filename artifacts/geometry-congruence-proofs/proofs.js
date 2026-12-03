@@ -248,6 +248,7 @@
     var aE = { t: 'ang', a: ['A', 'E', 'C'], b: ['B', 'F', 'D'] };
     if (v === 'AAS') { T.givens = [gAB, pA, { st: aE }]; T.facts = [[cA, 'corresp'], [aE, 'given'], [sAC, 'segadd']]; }
     T.post = v;
+    T.segadd = ['A', 'B', 'C', 'D'];
     T.cpctc = [sCE, cC, aE, sAE];
     return T;
   };
@@ -263,13 +264,31 @@
     T.givens = [{ st: { t: 'seg', a: ['A', 'B'], b: ['C', 'D'] } }, { st: rt, mark: { right: ['E', 'A', 'C'], right2: ['F', 'B', 'D'] } }, { st: sCE }];
     T.facts = [[rt, 'given'], [sAC, 'segadd'], [sCE, 'given']];
     T.post = 'HL';
+    T.segadd = ['A', 'B', 'C', 'D'];
     T.cpctc = [{ t: 'seg', a: ['A', 'E'], b: ['B', 'F'] }, { t: 'ang', a: ['E', 'C', 'A'], b: ['F', 'D', 'B'] }, { t: 'ang', a: ['A', 'E', 'C'], b: ['B', 'F', 'D'] }];
+    return T;
+  };
+
+  /* Right-triangle bowtie (HL): AD and BE cross at M; triangle DME is the half-turn of triangle AMB about M,
+     with right angles at A and D. Hypotenuses MB and ME are halves of BE. */
+  TEMPLATES.bowtieHL = function (r) {
+    var a = r.range(3, 4), k = r.range(0.65, 1.5);
+    var A = [a, 0], B = [a, a * k];
+    var P = { M: [0, 0], A: A, B: B, D: [-A[0], -A[1]], E: [-B[0], -B[1]] };
+    var T = { name: 'bowtie', points: P, segs: [['A', 'D'], ['B', 'E'], ['A', 'B'], ['D', 'E']], tri: [['A', 'M', 'B'], ['D', 'M', 'E']] };
+    var rt = { t: 'right', a: ['M', 'A', 'B'], b: ['M', 'D', 'E'] };
+    var sAB = { t: 'seg', a: ['A', 'B'], b: ['D', 'E'] }, mB = { t: 'seg', a: ['B', 'M'], b: ['E', 'M'] };
+    T.givens = [{ st: rt, mark: { right: ['M', 'A', 'B'], right2: ['M', 'D', 'E'] } }, { txt: 'M is the midpoint of BE', mark: { mid: ['B', 'M', 'E'] } }, { st: sAB }];
+    T.facts = [[rt, 'given'], [mB, 'midpoint'], [sAB, 'given']];
+    T.post = 'HL';
+    T.cpctc = [{ t: 'seg', a: ['A', 'M'], b: ['D', 'M'] }, { t: 'ang', a: ['A', 'B', 'M'], b: ['D', 'E', 'M'] }];
     return T;
   };
 
   /* ------------------------------------------------------------ proof set */
   var LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'.split('');
-  /* Five stages: 1 drag statements, 2 drag reasons, 3 drag both, 4 write (no bank), 5 write CPCTC. */
+  /* Five stages: 1 drag statements, 2 drag reasons, 3 drag both, 4 write (no bank), 5 write CPCTC.
+     The main 12 never need the Segment Addition Postulate; those proofs live in the optional advanced stage 6. */
   var PLAN = [
     { stage: 1, opts: [['kite', 'SSS'], ['para', 'SSS'], ['iso', 'SSS']] },
     { stage: 1, opts: [['bowtie', 'SAS'], ['iso', 'SAS']] },
@@ -277,20 +296,22 @@
     { stage: 2, opts: [['para', 'ASA'], ['kite', 'ASA']] },
     { stage: 2, opts: [['bowtie', 'ASA'], ['iso', 'SAS2'], ['kite', 'SAS']] },
     { stage: 3, opts: [['bowtie', 'AAS'], ['kite', 'AAS']] },
-    { stage: 3, opts: [['shared', 'SAS'], ['slide', 'SSS']] },
+    { stage: 3, opts: [['shared', 'SAS'], ['para', 'AAS']] },
     { stage: 3, opts: [['kite', 'SAS'], ['para', 'SAS']], cpctc: true },
     { stage: 4, opts: [['para', 'SAS'], ['bowtie', 'SAS'], ['kite', 'SSS']] },
-    { stage: 4, opts: [['slide', 'ASA'], ['slide', 'SAS'], ['bowtie', 'AAS']] },
+    { stage: 4, opts: [['kite', 'ASA'], ['iso', 'AAS'], ['bowtie', 'AAS']] },
     { stage: 5, opts: [['bowtie', 'SAS'], ['para', 'ASA'], ['shared', 'SAS']], cpctc: true },
-    { stage: 5, opts: [['iso', 'SAS'], ['slide', 'SAS'], ['kite', 'ASA']], cpctc: true }
+    { stage: 5, opts: [['iso', 'SAS'], ['bowtie', 'ASA'], ['kite', 'ASA']], cpctc: true }
   ];
   var STAGES = {
     1: { title: 'Drag the statements', how: 'The reasons are filled in. Drag (or tap) a statement from the bank into each row.' },
     2: { title: 'Drag the reasons', how: 'The statements are filled in. Drag (or tap) the reason that justifies each row.' },
     3: { title: 'Statements and reasons', how: 'Fill in every statement and every reason from the banks. Some bank items do not belong.' },
     4: { title: 'Write the proof', how: 'No word bank. Write each statement and its reason. The symbol buttons help you type ≅, ∠ and △.' },
-    5: { title: 'Write a CPCTC proof', how: 'No word bank. Prove the triangles congruent, then use CPCTC to prove the final statement.' }
+    5: { title: 'Write a CPCTC proof', how: 'No word bank. Prove the triangles congruent, then use CPCTC to prove the final statement.' },
+    6: { title: 'Advanced: Segment Addition', how: 'Equal segments that overlap: add the shared piece to both. Use the Segment Addition Postulate as the reason.' }
   };
+  var TASK = { 1: 'stmt', 2: 'reason', 3: 'both', 4: 'write', 5: 'write' };
 
   function relabel(T, r) {
     var roles = Object.keys(T.points);
@@ -317,9 +338,10 @@
     ['bowtie', 'SAS'], ['iso', 'SAS'], ['iso', 'SAS2'], ['kite', 'SAS'], ['para', 'SAS'], ['shared', 'SAS'], ['slide', 'SAS'],
     ['para', 'ASA'], ['kite', 'ASA'], ['bowtie', 'ASA'], ['slide', 'ASA'],
     ['bowtie', 'AAS'], ['kite', 'AAS'], ['para', 'AAS'], ['slide', 'AAS'], ['iso', 'AAS'],
-    ['iso', 'HL'], ['kiteHL', 'HL'], ['slideHL', 'HL']
+    ['iso', 'HL'], ['kiteHL', 'HL'], ['bowtieHL', 'HL'], ['slideHL', 'HL']
   ];
-  var CPCTC_MODES = ['mix', 'none', 'all'];
+  var CPCTC_MODES = ['mix', 'none', 'all'], SEG_MODES = ['off', 'adv'];
+  function usesSegAdd(c) { return /^slide/.test(c[0]); }
   function postOf(choice) { return choice[1] === 'SAS2' ? 'SAS' : choice[1]; }
 
   /* settings: { post: ['SSS','SAS',...], cpctc: 'mix' | 'none' | 'all' }. Missing or invalid values mean the default. */
@@ -328,9 +350,9 @@
     var post = (s.post || POSTULATES).filter(function (p, i, a) { return POSTULATES.indexOf(p) >= 0 && a.indexOf(p) === i; });
     if (!post.length) post = POSTULATES.slice();
     post.sort(function (a, b) { return POSTULATES.indexOf(a) - POSTULATES.indexOf(b); });
-    return { post: post, cpctc: CPCTC_MODES.indexOf(s.cpctc) >= 0 ? s.cpctc : 'mix' };
+    return { post: post, cpctc: CPCTC_MODES.indexOf(s.cpctc) >= 0 ? s.cpctc : 'mix', seg: SEG_MODES.indexOf(s.seg) >= 0 ? s.seg : 'off' };
   }
-  function isDefault(s) { return s.post.length === POSTULATES.length && s.cpctc === 'mix'; }
+  function isDefault(s) { return s.post.length === POSTULATES.length && s.cpctc === 'mix' && s.seg === 'off'; }
 
   /* One spec per proof: {stage, cpctc, opts}. Limited postulates: spread the proofs evenly over the chosen
      postulates and, within each, over the different figures. */
@@ -338,7 +360,7 @@
     var s = normSettings(settings), allPost = s.post.length === POSTULATES.length;
     var r = rng(seed * 2654435 + 977 + s.post.join('').length * 131);
     var useP = {}, useF = {};
-    return PLAN.map(function (spec) {
+    var main = PLAN.map(function (spec) {
       var cp = s.cpctc === 'mix' ? !!spec.cpctc : s.cpctc === 'all';
       var stage = spec.stage;
       if (cp && stage === 4) stage = 5;
@@ -347,19 +369,32 @@
       if (!allPost) {
         var least = Math.min.apply(null, s.post.map(function (p) { return useP[p] || 0; }));
         var post = r.pick(s.post.filter(function (p) { return (useP[p] || 0) === least; }));
-        var figs = CATALOG.filter(function (c) { return postOf(c) === post; });
+        var figs = CATALOG.filter(function (c) { return postOf(c) === post && !usesSegAdd(c); });
         var lf = Math.min.apply(null, figs.map(function (c) { return useF[c.join()] || 0; }));
         var choice = r.pick(figs.filter(function (c) { return (useF[c.join()] || 0) === lf; }));
         useP[post] = (useP[post] || 0) + 1; useF[choice.join()] = (useF[choice.join()] || 0) + 1;
         opts = [choice];
       }
-      return { stage: stage, cpctc: cp, opts: opts };
+      return { stage: stage, task: TASK[stage], cpctc: cp, opts: opts };
     });
+    if (s.seg !== 'adv') return main;
+    /* Advanced section: a worked example, then three Segment Addition proofs (drag, write, write). */
+    var slides = CATALOG.filter(function (c) { return usesSegAdd(c) && s.post.indexOf(postOf(c)) >= 0; });
+    var ex = slides.filter(function (c) { return c[1] === 'SAS'; });
+    var exChoice = ex.length ? ex[0] : r.pick(slides);
+    var rest = slides.filter(function (c) { return c !== exChoice; });
+    if (!rest.length) rest = [exChoice];
+    rest = r.shuffle(rest);
+    var adv = [{ stage: 6, task: 'example', example: true, cpctc: false, opts: [exChoice] }];
+    ['both', 'write', 'write'].forEach(function (task, i) {
+      var cp = s.cpctc === 'all' || (s.cpctc === 'mix' && i === 2);
+      adv.push({ stage: 6, task: task, cpctc: cp, opts: [rest[i % rest.length]] });
+    });
+    return main.concat(adv);
   }
 
   function makeProof(index, seed, settings) {
-    var spec = settings ? planFor(seed, settings)[index] : PLAN[index];
-    return buildProof(index, seed, spec);
+    return makeSet(seed, settings)[index];
   }
 
   function buildProof(index, seed, spec) {
@@ -394,18 +429,44 @@
       prove = cp;
     }
     var proof = {
-      n: index + 1, stage: spec.stage, template: T.name, postulate: T.post, cpctc: !!spec.cpctc,
+      n: index + 1, stage: spec.stage, task: spec.task || TASK[spec.stage], example: !!spec.example, template: T.name, postulate: T.post, cpctc: !!spec.cpctc,
       points: pts, segs: T.segs.map(function (s) { return [L[s[0]], L[s[1]]]; }),
       triangles: [triSt.a, triSt.b], givens: givens, prove: prove, proveText: show(prove), rows: rows
     };
     proof.bank = makeBank(proof, r);
+    if (spec.example) proof.why = explain(proof, T, L);
     return proof;
   }
 
+  /* Worked example: one short explanation per row. */
+  function explain(proof, T, L) {
+    var g = T.segadd ? T.segadd.map(function (x) { return L[x]; }) : null;
+    var nSup = proof.rows.length - (proof.cpctc ? 2 : 1);
+    return proof.rows.map(function (row, i) {
+      var k = row.reasons[0];
+      if (k === 'given') return 'This is stated in the Given.';
+      if (k === 'segadd' && g) {
+        var AB = g[0] + g[1], BC = g[1] + g[2], CD = g[2] + g[3], AC = g[0] + g[2], BD = g[1] + g[3];
+        return AB + ' ≅ ' + CD + ' is given, and both ' + AC + ' and ' + BD + ' contain ' + BC + ': ' + AC + ' = ' + AB + ' + ' + BC +
+          ' and ' + BD + ' = ' + BC + ' + ' + CD + '. Adding the same length ' + BC + ' to equal lengths gives equal lengths, so ' + AC + ' ≅ ' + BD + '.';
+      }
+      if (k === 'corresp') return 'The Given says these lines are parallel, and these are corresponding angles along the line, so they are congruent.';
+      if (k === 'altint') return 'The Given says these lines are parallel, and these are alternate interior angles, so they are congruent.';
+      if (k === 'reflexive') return 'Both triangles share this part, so it is congruent to itself.';
+      if (k === 'cpctc') return 'The triangles are congruent, so their corresponding parts are congruent.';
+      if (i === nSup) return 'Rows 1–' + nSup + ' give three pairs of matching parts in the same vertex order, which is ' + REASONS[k] + '.';
+      return '';
+    });
+  }
+
   function makeSet(seed, settings) {
-    var plan = settings ? planFor(seed, settings) : PLAN;
-    var out = [];
-    for (var i = 0; i < plan.length; i++) out.push(buildProof(i, seed, plan[i]));
+    var plan = planFor(seed, settings);
+    var out = [], n = 0;
+    for (var i = 0; i < plan.length; i++) {
+      var p = buildProof(i, seed, plan[i]);
+      p.n = p.example ? null : ++n;   /* the worked example is not numbered */
+      out.push(p);
+    }
     return out;
   }
 
@@ -430,11 +491,11 @@
       var parsed = parseStatement(s, proof);
       if (parsed.ok && !isTrue(parsed.st, proof)) bad.push(s);   // only statements that are false in the figure
     });
-    bad = bad.slice(0, proof.stage === 3 ? 2 : 3);
+    bad = bad.slice(0, proof.task === 'both' ? 2 : 3);
     var usedR = {};
     proof.rows.forEach(function (row) { row.reasons.forEach(function (k) { usedR[k] = 1; }); });
     var rpool = ['SSA', 'AAA', 'vertical', 'midpoint', 'altint', 'bisector', 'corresp', 'SSS', 'SAS', 'ASA', 'AAS', 'reflexive'].filter(function (k) { return !usedR[k]; });
-    var badR = r.shuffle(rpool).slice(0, proof.stage === 3 ? 2 : 3).map(function (k) { return REASONS[k]; });
+    var badR = r.shuffle(rpool).slice(0, proof.task === 'both' ? 2 : 3).map(function (k) { return REASONS[k]; });
     return { statements: r.shuffle(stmts.concat(bad)), reasons: r.shuffle(uniq(reasons).concat(badR)) };
   }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
@@ -660,7 +721,7 @@
 
   var API = { rng: rng, makeSet: makeSet, makeProof: makeProof, check: check, modelRows: modelRows, show: show, parseStatement: parseStatement,
     reasonKey: reasonKey, isTrue: isTrue, REASONS: REASONS, STAGES: STAGES, PLAN: PLAN, TEMPLATES: TEMPLATES, normText: normText,
-    POSTULATES: POSTULATES, CATALOG: CATALOG, CPCTC_MODES: CPCTC_MODES, normSettings: normSettings, isDefault: isDefault, planFor: planFor };
+    POSTULATES: POSTULATES, CATALOG: CATALOG, CPCTC_MODES: CPCTC_MODES, SEG_MODES: SEG_MODES, normSettings: normSettings, isDefault: isDefault, planFor: planFor };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.MK_PROOFS = API;
 })(typeof window !== 'undefined' ? window : globalThis);
