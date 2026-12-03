@@ -105,16 +105,28 @@ function postulateOf(rows, tri, pt) {   // own classifier using measured parts
 const CONFIGS = [null];
 P.POSTULATES.forEach(p => CONFIGS.push({ post: [p], cpctc: 'mix' }));
 [['SSS', 'SAS'], ['ASA', 'AAS'], ['SAS', 'HL'], ['SSS', 'ASA', 'HL']].forEach(post => CONFIGS.push({ post, cpctc: 'mix' }));
+[['SSS', 'SAS', 'ASA', 'AAS', 'HL'], ['HL'], ['ASA', 'AAS']].forEach(post => ['mix', 'none', 'all'].forEach(cpctc => CONFIGS.push({ post, cpctc, seg: 'adv' })));
 ['none', 'all'].forEach(c => { CONFIGS.push({ post: P.POSTULATES.slice(), cpctc: c }); CONFIGS.push({ post: ['HL'], cpctc: c }); CONFIGS.push({ post: ['SAS', 'AAS'], cpctc: c }); });
 const perConfig = Math.max(20, Math.round(N / 4));
 // default settings object gives the same sets as no settings (shared links keep working)
-for (let seed = 1; seed <= 50; seed++) if (JSON.stringify(P.makeSet(seed)) !== JSON.stringify(P.makeSet(seed, { cpctc: 'mix' }))) errors.push(`seed ${seed}: default settings change the set`);
+for (let seed = 1; seed <= 50; seed++) if (JSON.stringify(P.makeSet(seed)) !== JSON.stringify(P.makeSet(seed, { cpctc: 'mix', seg: 'off' }))) errors.push(`seed ${seed}: default settings change the set`);
 
 CONFIGS.forEach(cfg => {
- const label = cfg ? `[${cfg.post.join(',')} cpctc=${cfg.cpctc}] ` : '';
+ const label = cfg ? `[${cfg.post.join(',')} cpctc=${cfg.cpctc}${cfg.seg ? ' seg=' + cfg.seg : ''}] ` : '';
  const seeds = cfg ? perConfig : N;
  for (let seed = 1; seed <= seeds; seed++) {
-  const set = cfg ? P.makeSet(seed, cfg) : P.makeSet(seed);
+  const full = cfg ? P.makeSet(seed, cfg) : P.makeSet(seed);
+  const adv = cfg && cfg.seg === 'adv';
+  const set = full.filter(p => p.stage < 6), extra = full.filter(p => p.stage === 6);
+  // Segment Addition only in the advanced section, which starts with a worked example then three proofs
+  set.forEach(p => { if (p.rows.some(r => r.reasons.includes('segadd'))) errors.push(`${label}seed ${seed} proof ${p.n}: Segment Addition outside the advanced section`); });
+  if (!adv && extra.length) errors.push(`${label}seed ${seed}: advanced section without seg=adv`);
+  if (adv) {
+    if (extra.length !== 4 || !extra[0].example || extra.slice(1).some(p => p.example)) errors.push(`${label}seed ${seed}: advanced section is not example + 3 proofs`);
+    extra.forEach(p => { if (!p.rows.some(r => r.reasons.includes('segadd'))) errors.push(`${label}seed ${seed}: advanced proof without Segment Addition`); if (!cfg.post.includes(p.postulate)) errors.push(`${label}seed ${seed}: advanced ${p.postulate} not selected`); });
+    if (!extra[0].why || extra[0].why.length !== extra[0].rows.length || !extra[0].why.some(w => /Adding the same length/.test(w))) errors.push(`${label}seed ${seed}: worked example missing explanations`);
+    if (extra.slice(1).map(p => p.n).join() !== '13,14,15') errors.push(`${label}seed ${seed}: advanced proofs numbered ${extra.map(p => p.n)}`);
+  }
   if (set.length < 10) errors.push(`${label}seed ${seed}: only ${set.length} proofs`);
   const stages = set.map(p => p.stage);
   if (stages.join('') !== [...stages].sort().join('')) errors.push(`${label}seed ${seed}: stages not increasing`);
@@ -128,7 +140,7 @@ CONFIGS.forEach(cfg => {
     cfg.post.forEach(p => { if (!used.has(p)) errors.push(`${label}seed ${seed}: selected ${p} never used`); });
     if (cfg.post.length === 1 && new Set(set.map(p => p.template)).size < 3) errors.push(`${label}seed ${seed}: fewer than 3 different figures`);
   }
-  set.forEach(proof => {
+  full.forEach(proof => {
     proofs++;
     const id = `${label}seed ${seed} proof ${proof.n}`;
     const pt = proof.points, labels = Object.keys(pt);
@@ -179,7 +191,7 @@ CONFIGS.forEach(cfg => {
     if (proof.cpctc) { const c = model.map(r => ({ ...r })); c[nSup + 1].reason = 'Given'; muts.push(['CPCTC reason', c]); }
     muts.forEach(([name, rows]) => { mutations++; if (P.check(proof, rows).ok) errors.push(`${id}: checker accepted mutation "${name}"`); });
     // bank distractors are wrong wherever they go
-    if (proof.stage <= 3) {
+    if (['stmt', 'reason', 'both'].includes(proof.task)) {
       const correctS = new Set(model.map(r => r.statement)), correctR = new Set(model.map(r => r.reason));
       proof.bank.statements.filter(s => !correctS.has(s)).forEach(s => {
         distractors++;
@@ -191,8 +203,8 @@ CONFIGS.forEach(cfg => {
         distractors++;
         model.forEach((r, i) => { const rows = model.map(x => ({ ...x })); rows[i].reason = s; if (P.check(proof, rows).ok) errors.push(`${id}: distractor reason accepted in row ${i + 1}: ${s}`); });
       });
-      if (model.some(r => proof.stage !== 2 && !proof.bank.statements.includes(r.statement))) errors.push(id + ': statement bank missing a needed statement');
-      if (model.some(r => proof.stage !== 1 && !proof.bank.reasons.includes(r.reason))) errors.push(id + ': reason bank missing a needed reason');
+      if (model.some(r => proof.task !== 'reason' && !proof.bank.statements.includes(r.statement))) errors.push(id + ': statement bank missing a needed statement');
+      if (model.some(r => proof.task !== 'stmt' && !proof.bank.reasons.includes(r.reason))) errors.push(id + ': reason bank missing a needed reason');
     }
     // the CPCTC statement must not already be a Given or a support row
     if (proof.cpctc) {
