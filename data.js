@@ -1885,6 +1885,24 @@ window.LIBRARY = {
           "name": "Systems of Equations and Inequalities",
           "artifacts": [
             {
+              "title": "Math Battle: Live Class Competition",
+              "path": "artifacts/math-battle/index.html",
+              "thumb": "thumbs/math-battle.svg",
+              "description": "Students join from their Chromebooks with a room code and get a random nickname, with no names or sign-in. Teams or individuals race rockets or capture territory by solving systems; choose CP2, CP1, Honors or Mixed, or paste your own questions for any topic.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Systems of Equations and Inequalities",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-18"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-systems-of-equations&kind=vocabulary",
               "type": "Printable",

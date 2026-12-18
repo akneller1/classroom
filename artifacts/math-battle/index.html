@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Battle · Live Class Competition | Mr. K's Classroom</title>
+<meta name="description" content="A live math competition for the whole class. Students join from their Chromebooks with a room code, get a random nickname, and race rockets or capture territory by solving problems.">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<a class="mb-back" href="../../index.html" id="backLink">← Mr. K's Classroom</a>
+
+<!-- ================= STUDENT ================= -->
+<main id="student" hidden>
+  <section class="screen" id="s-join">
+    <div class="mb-logo"><span class="mb-logo-rocket">🚀</span> Math Battle</div>
+    <form class="join-card" id="joinForm" autocomplete="off">
+      <label for="codeInput">Room code</label>
+      <input id="codeInput" maxlength="5" placeholder="ABCDE" spellcheck="false" autocapitalize="characters" required>
+      <button class="btn big" type="submit">Join game</button>
+      <p class="join-msg" id="joinMsg" role="status"></p>
+    </form>
+    <p class="fine">No sign-in and no names. You'll get a secret nickname.</p>
+    <p class="fine teacher-link">Teacher? <a href="?host">Host a game</a></p>
+  </section>
+
+  <section class="screen" id="s-wait" hidden>
+    <p class="you-are">You are</p>
+    <div class="avatar" id="waitEmoji">🦦</div>
+    <h1 class="nick" id="waitName">Turbo Otter</h1>
+    <div class="team-pill" id="waitTeam" hidden></div>
+    <button class="btn ghost" id="rerollBtn" type="button">🎲 New name (one try)</button>
+    <p class="waiting"><span class="dots"><i></i><i></i><i></i></span> Waiting for your teacher to start</p>
+  </section>
+
+  <section class="screen play" id="s-play" hidden>
+    <header class="play-bar" id="playBar">
+      <span class="me"><span id="meEmoji">🦦</span> <b id="meName">Turbo Otter</b></span>
+      <span class="stat" title="Correct answers">⭐ <b id="meScore">0</b></span>
+      <span class="stat streak" id="meStreakWrap" title="Streak">🔥 <b id="meStreak">0</b></span>
+      <span class="stat steal" id="meStealsWrap" hidden title="Steals">⚔️ <b id="meSteals">0</b></span>
+    </header>
+    <div class="problem-card" id="problemCard">
+      <div class="problem" id="problem" aria-live="polite"></div>
+      <form class="answer" id="answerForm" autocomplete="off"></form>
+      <button class="skip" id="skipBtn" type="button">Skip this one</button>
+    </div>
+    <div class="feedback" id="feedback" hidden></div>
+  </section>
+
+  <section class="screen claim" id="s-claim" hidden>
+    <h2 id="claimTitle">Claim a square!</h2>
+    <p class="claim-help" id="claimHelp">Tap a glowing square next to your team's land.</p>
+    <div class="grid student-grid" id="claimGrid"></div>
+    <p class="claim-timer" id="claimTimer"></p>
+  </section>
+
+  <section class="screen" id="s-end" hidden>
+    <div class="end-emoji" id="endEmoji">🏆</div>
+    <h1 id="endTitle">Great game!</h1>
+    <p class="end-line" id="endLine"></p>
+    <p class="fine">Wait here for the next round.</p>
+  </section>
+
+  <div class="overlay" id="pausedOverlay" hidden><div>⏸️<br>Paused<br><small>Eyes up front!</small></div></div>
+</main>
+
+<!-- ================= TEACHER / PROJECTOR ================= -->
+<main id="host" hidden>
+  <section class="screen host-setup" id="h-setup">
+    <div class="mb-logo"><span class="mb-logo-rocket">🚀</span> Math Battle <small>Teacher setup</small></div>
+    <form class="setup" id="setupForm">
+      <fieldset>
+        <legend>Game</legend>
+        <div class="mode-pick">
+          <label class="mode"><input type="radio" name="mode" value="race" checked><span><b>🚀 Rocket Race</b><small>Every right answer moves your rocket. Streaks give a boost. First to the finish wins.</small></span></label>
+          <label class="mode"><input type="radio" name="mode" value="territory"><span><b>🗺️ Territory Capture</b><small>Teams claim squares on a map. A 3-answer streak earns a steal. Most land wins.</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Players</legend>
+        <div class="row">
+          <label class="chip-radio"><input type="radio" name="style" value="teams" checked><span>Teams</span></label>
+          <label class="chip-radio" id="soloChoice"><input type="radio" name="style" value="solo"><span>Solo (everyone for themselves)</span></label>
+        </div>
+        <div class="row" id="teamCountRow">
+          <label>Number of teams
+            <select id="teamCount"><option>2</option><option selected>3</option><option>4</option></select>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Math</legend>
+        <div class="row">
+          <label>Topic <select id="topicSel"></select></label>
+          <label>Level <select id="levelSel"></select></label>
+        </div>
+        <div id="customBox" hidden>
+          <label for="customText">Your questions, one per line: <code>question | answer</code>. For multiple choice add wrong answers: <code>question | right | wrong | wrong</code></label>
+          <textarea id="customText" rows="6" placeholder="What is 3/4 as a percent? | 75%&#10;Slope of y = 2x + 5? | 2&#10;Which is prime? | 17 | 15 | 21 | 27"></textarea>
+          <p class="fine" id="customCount"></p>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Length</legend>
+        <div class="row">
+          <label>Time limit <select id="minutes"><option value="5">5 min</option><option value="8" selected>8 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option></select></label>
+          <label id="raceLenRow">Finish line <select id="raceLen"><option value="10">10 correct</option><option value="15" selected>15 correct</option><option value="25">25 correct</option></select></label>
+        </div>
+      </fieldset>
+      <button class="btn big" type="submit">Open the game room</button>
+      <p class="join-msg" id="setupMsg" role="status"></p>
+    </form>
+    <p class="fine">The game runs in this tab. Keep it open on the projector until the game ends. No student information is collected or saved.</p>
+  </section>
+
+  <section class="screen projector" id="h-lobby" hidden>
+    <div class="join-banner">
+      <div><span class="label">Go to</span><b id="joinUrl">mrksclassroom.com/battle</b></div>
+      <div><span class="label">Room code</span><b class="code" id="roomCode">-----</b></div>
+    </div>
+    <div class="lobby-count"><b id="playerCount">0</b> players</div>
+    <div class="lobby-teams" id="lobbyTeams"></div>
+    <div class="host-controls">
+      <button class="btn ghost" id="shuffleBtn" type="button">🔀 Shuffle teams</button>
+      <button class="btn big" id="startBtn" type="button" disabled>Start!</button>
+    </div>
+    <p class="fine">Click a player to give them a new name or remove them.</p>
+  </section>
+
+  <section class="screen projector" id="h-play" hidden>
+    <header class="game-bar">
+      <span class="room-mini">Join: <b id="joinUrlMini"></b> · code <b id="roomCodeMini"></b></span>
+      <span class="clock" id="clock">8:00</span>
+      <span class="host-buttons">
+        <button class="btn ghost small" id="soundBtn" type="button" title="Sound on/off">🔊</button>
+        <button class="btn ghost small" id="pauseBtn" type="button">⏸ Pause</button>
+        <button class="btn ghost small" id="endBtn" type="button">End game</button>
+      </span>
+    </header>
+    <div class="arena" id="arena"></div>
+    <div class="ticker" id="ticker" aria-live="polite"></div>
+  </section>
+
+  <section class="screen projector" id="h-end" hidden>
+    <h1 class="winner" id="winner">Team Volcano wins!</h1>
+    <div class="podium" id="podium"></div>
+    <p class="class-stats" id="classStats"></p>
+    <div class="host-controls">
+      <button class="btn ghost" id="newGameBtn" type="button">Change settings</button>
+      <button class="btn big" id="againBtn" type="button">Play again</button>
+    </div>
+  </section>
+
+  <div class="menu" id="playerMenu" hidden>
+    <b id="menuName"></b>
+    <button type="button" data-act="rename">🎲 New name</button>
+    <button type="button" data-act="move">➡️ Move to next team</button>
+    <button type="button" data-act="kick">✖ Remove</button>
+  </div>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script src="names.js"></script>
+<script src="topics.js"></script>
+<script src="net.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
