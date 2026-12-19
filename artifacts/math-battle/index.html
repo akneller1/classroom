@@ -58,9 +58,9 @@
     <h2>Pick your bounty</h2>
     <p class="claim-help">Harder problems are worth more. A wrong answer costs nothing but time.</p>
     <div class="bounty-cards">
-      <button class="bounty-card" type="button" data-tier="1"><span class="stars">⭐</span><b>1 point</b><small>Warm-up (CP2)</small></button>
-      <button class="bounty-card" type="button" data-tier="3"><span class="stars">⭐⭐</span><b>3 points</b><small>Standard (CP1)</small></button>
-      <button class="bounty-card" type="button" data-tier="5"><span class="stars">⭐⭐⭐</span><b>5 points</b><small>Challenge (Honors)</small></button>
+      <button class="bounty-card" type="button" data-tier="1"><span class="stars">⭐</span><b>1 point</b><small data-level="CP2">Warm-up (CP2)</small></button>
+      <button class="bounty-card" type="button" data-tier="3"><span class="stars">⭐⭐</span><b>3 points</b><small data-level="CP1">Standard (CP1)</small></button>
+      <button class="bounty-card" type="button" data-tier="5"><span class="stars">⭐⭐⭐</span><b>5 points</b><small data-level="Honors">Challenge (Honors)</small></button>
     </div>
   </section>
 
@@ -93,7 +93,7 @@
           <label class="mode"><input type="radio" name="mode" value="race" checked><span><b>🚀 Rocket Race</b><small>Every right answer moves your rocket. Streaks give a boost. First to the finish wins.</small></span></label>
           <label class="mode"><input type="radio" name="mode" value="territory"><span><b>🗺️ Territory Capture</b><small>Teams claim squares on a map. A 3-answer streak earns a steal. Most land wins.</small></span></label>
           <label class="mode"><input type="radio" name="mode" value="boss"><span><b>🐲 Boss Battle</b><small>The whole class teams up against one monster. Right answers hit it, wrong answers let it heal. Beat it before time runs out.</small></span></label>
-          <label class="mode"><input type="radio" name="mode" value="bounty"><span><b>💰 Bounty Board</b><small>Before each problem, students pick a bounty: 1 point (CP2), 3 points (CP1) or 5 points (Honors). Most points wins.</small></span></label>
+          <label class="mode"><input type="radio" name="mode" value="bounty"><span><b>💰 Bounty Board</b><small>Before each problem, students pick a bounty: 1 point (easier), 3 points (standard) or 5 points (hardest). Most points wins.</small></span></label>
         </div>
         <label class="box-toggle"><input type="checkbox" id="boxesOn" checked> <span>🎁 <b>Mystery boxes</b>: every 4th right answer opens a box with a power-up (double points, a streak shield, bonus points, a freeze ray and more).</span></label>
       </fieldset>

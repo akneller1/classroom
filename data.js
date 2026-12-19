@@ -38,13 +38,58 @@ window.LIBRARY = {
       "id": "speaking-mathematically",
       "name": "Speaking Mathematically",
       "quarter": 1,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Speaking Mathematically Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=discrete.speaking-mathematically",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Speaking Mathematically: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Speaking Mathematically",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "compound-statements-logic",
       "name": "The Logic of Compound Statements",
       "quarter": 1,
       "artifacts": [
+        {
+          "title": "The Logic of Compound Statements Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=discrete.compound-statements-logic",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for The Logic of Compound Statements: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "The Logic of Compound Statements",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Compound Statement Matching Game",
           "path": "worksheet-generator/match-game.html#unit=discrete-compound-statements-logic&kind=logic",
@@ -64,49 +109,233 @@ window.LIBRARY = {
       "id": "number-theory-proof",
       "name": "Elementary Number Theory and Methods of Proof",
       "quarter": 1,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Elementary Number Theory and Methods of Proof Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=discrete.number-theory-proof",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Elementary Number Theory and Methods of Proof: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Elementary Number Theory and Methods of Proof",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "sequences-induction-recursion",
       "name": "Sequences, Mathematical Induction, and Recursion",
       "quarter": 2,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Sequences, Mathematical Induction, and Recursion Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=discrete.sequences-induction-recursion",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Sequences, Mathematical Induction, and Recursion: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Sequences, Mathematical Induction, and Recursion",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "set-theory",
       "name": "Set Theory",
       "quarter": 2,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Set Theory Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=discrete.set-theory",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Set Theory: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Set Theory",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "properties-relations",
       "name": "Properties of Relations",
       "quarter": 3,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Properties of Relations Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=discrete.properties-relations",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Properties of Relations: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Properties of Relations",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "counting-probability",
       "name": "Counting and Probability",
       "quarter": 3,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Counting and Probability Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=discrete.counting-probability",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Counting and Probability: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Counting and Probability",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "graphs-trees",
       "name": "Theory of Graphs and Trees",
       "quarter": 3,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Theory of Graphs and Trees Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=discrete.graphs-trees",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Theory of Graphs and Trees: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Theory of Graphs and Trees",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "election-theory",
       "name": "Election Theory",
       "quarter": 4,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Election Theory Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=discrete.election-theory",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Election Theory: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Election Theory",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "linear-programming",
       "name": "Linear Programming",
       "quarter": 4,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Linear Programming Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=discrete.linear-programming",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Linear Programming: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Linear Programming",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     }
   ]
 },
@@ -124,6 +353,28 @@ window.LIBRARY = {
       "name": "Exploring Data",
       "weeks": 4,
       "artifacts": [
+        {
+          "title": "Exploring Data Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=statistics.exploring-data",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Exploring Data: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Exploring Data",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Data Display Matching Game",
           "path": "worksheet-generator/match-game.html#unit=statistics-exploring-data&kind=data",
@@ -143,19 +394,88 @@ window.LIBRARY = {
       "id": "sampling-experimentation",
       "name": "Sampling and Experimentation",
       "weeks": 2,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Sampling and Experimentation Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=statistics.sampling-experimentation",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Sampling and Experimentation: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Sampling and Experimentation",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "anticipating-patterns",
       "name": "Anticipating Patterns",
       "weeks": 5,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Anticipating Patterns Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=statistics.anticipating-patterns",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Anticipating Patterns: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Anticipating Patterns",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "statistical-inference",
       "name": "Statistical Inference",
       "weeks": 7,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Statistical Inference Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=statistics.statistical-inference",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Statistical Inference: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Statistical Inference",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     }
   ]
 },
@@ -171,6 +491,28 @@ window.LIBRARY = {
       "id": "precalculus-review",
       "name": "Precalculus Review",
       "artifacts": [
+        {
+          "title": "Precalculus Review Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=calculus.precalculus-review",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Precalculus Review: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Precalculus Review",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Precalculus Review Matching Game",
           "path": "worksheet-generator/match-game.html#unit=calculus-precalculus-review",
@@ -189,12 +531,57 @@ window.LIBRARY = {
     {
       "id": "limits-continuity",
       "name": "Limits and Continuity",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Limits and Continuity Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=calculus.limits-continuity",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Limits and Continuity: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Limits and Continuity",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "derivatives",
       "name": "Derivatives",
       "artifacts": [
+        {
+          "title": "Derivatives Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=calculus.derivatives",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Derivatives: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Derivatives",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Function and Derivative Matching Game: Derivatives",
           "path": "worksheet-generator/match-game.html#unit=calculus-derivatives&kind=deriv",
@@ -215,6 +602,28 @@ window.LIBRARY = {
       "name": "Applications of Derivatives",
       "artifacts": [
         {
+          "title": "Applications of Derivatives Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=calculus.applications-derivatives",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Applications of Derivatives: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Applications of Derivatives",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
+        {
           "title": "Function and Derivative Matching Game: Applications of Derivatives",
           "path": "worksheet-generator/match-game.html#unit=calculus-applications-derivatives&kind=deriv",
           "thumb": "thumbs/matching-deriv.svg",
@@ -232,27 +641,141 @@ window.LIBRARY = {
     {
       "id": "antiderivatives-definite-integrals",
       "name": "Antiderivatives and Definite Integrals",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Antiderivatives and Definite Integrals Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=calculus.antiderivatives-definite-integrals",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Antiderivatives and Definite Integrals: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Antiderivatives and Definite Integrals",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "fundamental-theorem-calculus",
       "name": "The Fundamental Theorem of Calculus",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "The Fundamental Theorem of Calculus Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=calculus.fundamental-theorem-calculus",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for The Fundamental Theorem of Calculus: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "The Fundamental Theorem of Calculus",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "applications-integrals",
       "name": "Applications of Integrals",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Applications of Integrals Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=calculus.applications-integrals",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Applications of Integrals: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Applications of Integrals",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "differential-equations",
       "name": "Differential Equations",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Differential Equations Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=calculus.differential-equations",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Differential Equations: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Differential Equations",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "ap-review",
       "name": "AP Calculus Review",
       "artifacts": [
+        {
+          "title": "AP Calculus Review Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=calculus.ap-review",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for AP Calculus Review: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "AP Calculus Review",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Function and Derivative Matching Game: AP Calculus Review",
           "path": "worksheet-generator/match-game.html#unit=calculus-ap-review&kind=deriv",
@@ -283,6 +806,28 @@ window.LIBRARY = {
       "name": "Equations and Inequalities",
       "artifacts": [
         {
+          "title": "Equations and Inequalities Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=precalculus.equations-inequalities",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Equations and Inequalities: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Equations and Inequalities",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
+        {
           "title": "Inequality Matching Game",
           "path": "worksheet-generator/match-game.html#unit=precalculus-equations-inequalities&kind=ineq",
           "thumb": "thumbs/matching-ineq.svg",
@@ -301,6 +846,28 @@ window.LIBRARY = {
       "id": "functions",
       "name": "Functions",
       "artifacts": [
+        {
+          "title": "Functions Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=precalculus.functions",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Functions: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Functions",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Functions Matching Game",
           "path": "worksheet-generator/match-game.html#unit=precalculus-functions",
@@ -321,6 +888,28 @@ window.LIBRARY = {
       "name": "Conics",
       "artifacts": [
         {
+          "title": "Conics Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=precalculus.conics",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Conics: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Conics",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
+        {
           "title": "Conic Section Matching Game",
           "path": "worksheet-generator/match-game.html#unit=precalculus-conics&kind=conic",
           "thumb": "thumbs/matching-conic.svg",
@@ -340,6 +929,28 @@ window.LIBRARY = {
       "name": "Trigonometric Functions",
       "artifacts": [
         {
+          "title": "Trigonometric Functions Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=precalculus.trigonometric-functions",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Trigonometric Functions: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Trigonometric Functions",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
+        {
           "title": "Sine and Cosine Graph Matching Game",
           "path": "worksheet-generator/match-game.html#unit=precalculus-trigonometric-functions&kind=trig",
           "thumb": "thumbs/matching-trig.svg",
@@ -357,27 +968,142 @@ window.LIBRARY = {
     {
       "id": "general-triangle-trigonometry",
       "name": "Trigonometry of General Triangles",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Trigonometry of General Triangles Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=precalculus.general-triangle-trigonometry",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Trigonometry of General Triangles: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Trigonometry of General Triangles",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "matrices",
       "name": "Matrices",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Matrices Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=precalculus.matrices",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Matrices: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Matrices",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "vectors",
       "name": "Vectors, Complex Numbers & Polar Coordinates",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Vectors, Complex Numbers & Polar Coordinates Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=precalculus.vectors",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Vectors, Complex Numbers & Polar Coordinates: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Vectors, Complex Numbers & Polar Coordinates",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "probability",
       "name": "Probability",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Probability Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=precalculus.probability",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Probability: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Probability",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "sequences-series-limits",
       "name": "Sequences, Series, and Limits",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Sequences, Series, and Limits Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=precalculus.sequences-series-limits",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Sequences, Series, and Limits: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "level": [
+            "CP2",
+            "CP1",
+            "Honors"
+          ],
+          "topics": [
+            "Sequences, Series, and Limits",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     }
   ]
 },
@@ -392,6 +1118,28 @@ window.LIBRARY = {
           "id": "foundations-algebra",
           "name": "Foundations of Algebra",
           "artifacts": [
+            {
+              "title": "Foundations of Algebra Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-foundations",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Foundations of Algebra: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Foundations of Algebra",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-foundations&kind=vocabulary",
@@ -679,6 +1427,28 @@ window.LIBRARY = {
           "id": "expressions-equations",
           "name": "Solving Linear Equations",
           "artifacts": [
+            {
+              "title": "Solving Linear Equations Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-expressions-equations",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Solving Linear Equations: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Solving Linear Equations",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-expressions-equations&kind=vocabulary",
@@ -971,6 +1741,28 @@ window.LIBRARY = {
           "name": "Linear Inequalities",
           "artifacts": [
             {
+              "title": "Linear Inequalities Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-inequalities",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Linear Inequalities: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Linear Inequalities",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-inequalities&kind=vocabulary",
               "type": "Printable",
@@ -1260,6 +2052,28 @@ window.LIBRARY = {
           "id": "relations-functions",
           "name": "Relations and Functions",
           "artifacts": [
+            {
+              "title": "Relations and Functions Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-relations-functions",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Relations and Functions: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Relations and Functions",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-relations-functions&kind=vocabulary",
@@ -1580,6 +2394,28 @@ window.LIBRARY = {
           "name": "Linear Functions and Graphing",
           "artifacts": [
             {
+              "title": "Linear Functions and Graphing Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-linear-equations-slope",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Linear Functions and Graphing: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Linear Functions and Graphing",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-linear-equations-slope&kind=vocabulary",
               "type": "Printable",
@@ -1885,14 +2721,14 @@ window.LIBRARY = {
           "name": "Systems of Equations and Inequalities",
           "artifacts": [
             {
-              "title": "Math Battle: Live Class Competition",
-              "path": "artifacts/math-battle/index.html",
+              "title": "Systems of Equations and Inequalities Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-systems-of-equations",
               "thumb": "thumbs/math-battle.svg",
               "gameModes": [
                 "Individual Review",
                 "Collaborative Challenges"
               ],
-              "description": "Students join from their Chromebooks with a room code and get a random nickname, with no names or sign-in. Teams or individuals race rockets or capture territory by answering question-bank problems from any Algebra 1 or Geometry unit at CP2, CP1, Honors or Mixed, or questions you paste in.",
+              "description": "Live class competition for Systems of Equations and Inequalities: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
               "type": "Game",
               "level": [
                 "CP2",
@@ -1904,7 +2740,7 @@ window.LIBRARY = {
                 "Live competition",
                 "Whole class"
               ],
-              "added": "2026-12-18"
+              "added": "2026-12-19"
             },
             {
               "title": "Vocabulary Activities and Crosswords",
@@ -2252,6 +3088,28 @@ window.LIBRARY = {
           "name": "Exponents and Scientific Notation",
           "artifacts": [
             {
+              "title": "Exponents and Scientific Notation Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-exponents-scientific-notation",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Exponents and Scientific Notation: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Exponents and Scientific Notation",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-exponents-scientific-notation&kind=vocabulary",
               "type": "Printable",
@@ -2536,6 +3394,28 @@ window.LIBRARY = {
           "id": "exponential-functions",
           "name": "Exponential Functions",
           "artifacts": [
+            {
+              "title": "Exponential Functions Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-exponential-functions",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Exponential Functions: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Exponential Functions",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-exponential-functions&kind=vocabulary",
@@ -2845,6 +3725,28 @@ window.LIBRARY = {
           "name": "Polynomials",
           "artifacts": [
             {
+              "title": "Polynomials Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-polynomials",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Polynomials: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Polynomials",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-polynomials&kind=vocabulary",
               "type": "Printable",
@@ -3139,6 +4041,28 @@ window.LIBRARY = {
           "name": "Factoring and Zero Product Property",
           "artifacts": [
             {
+              "title": "Factoring and Zero Product Property Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-factoring-zero-product",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Factoring and Zero Product Property: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Factoring and Zero Product Property",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-factoring-zero-product&kind=vocabulary",
               "type": "Printable",
@@ -3417,6 +4341,28 @@ window.LIBRARY = {
           "id": "quadratics",
           "name": "Quadratic Functions and Equations",
           "artifacts": [
+            {
+              "title": "Quadratic Functions and Equations Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-quadratics",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Quadratic Functions and Equations: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Quadratic Functions and Equations",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-quadratics&kind=vocabulary",
@@ -3707,6 +4653,28 @@ window.LIBRARY = {
           "id": "statistics-data-modeling",
           "name": "Statistics and Data Modeling",
           "artifacts": [
+            {
+              "title": "Statistics and Data Modeling Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra1-statistics-data-modeling",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Statistics and Data Modeling: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Statistics and Data Modeling",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra1-statistics-data-modeling&kind=vocabulary",
@@ -4013,6 +4981,28 @@ window.LIBRARY = {
           "name": "Functions & Transformations",
           "artifacts": [
             {
+              "title": "Functions & Transformations Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra2.functions-transformations",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Functions & Transformations: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Functions & Transformations",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra2-functions-transformations&kind=vocabulary",
               "type": "Printable",
@@ -4278,6 +5268,28 @@ window.LIBRARY = {
           "id": "linear-functions-systems",
           "name": "Linear Functions & Systems",
           "artifacts": [
+            {
+              "title": "Linear Functions & Systems Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra2.linear-functions-systems",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Linear Functions & Systems: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Linear Functions & Systems",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra2-linear-functions-systems&kind=vocabulary",
@@ -4545,6 +5557,28 @@ window.LIBRARY = {
           "name": "Quadratic Functions & Complex Numbers",
           "artifacts": [
             {
+              "title": "Quadratic Functions & Complex Numbers Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra2.quadratic-functions-complex-numbers",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Quadratic Functions & Complex Numbers: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Quadratic Functions & Complex Numbers",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra2-quadratic-functions-complex-numbers&kind=vocabulary",
               "type": "Printable",
@@ -4811,6 +5845,28 @@ window.LIBRARY = {
           "name": "Polynomial Functions",
           "artifacts": [
             {
+              "title": "Polynomial Functions Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra2.polynomial-functions",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Polynomial Functions: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Polynomial Functions",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra2-polynomial-functions&kind=vocabulary",
               "type": "Printable",
@@ -4985,6 +6041,28 @@ window.LIBRARY = {
           "name": "Radicals & Rational Exponents",
           "artifacts": [
             {
+              "title": "Radicals & Rational Exponents Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra2.radicals-rational-exponents",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Radicals & Rational Exponents: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Radicals & Rational Exponents",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra2-radicals-rational-exponents&kind=vocabulary",
               "type": "Printable",
@@ -5158,6 +6236,28 @@ window.LIBRARY = {
           "id": "exponential-logarithmic-functions",
           "name": "Exponential & Logarithmic Functions",
           "artifacts": [
+            {
+              "title": "Exponential & Logarithmic Functions Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra2.exponential-logarithmic-functions",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Exponential & Logarithmic Functions: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Exponential & Logarithmic Functions",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra2-exponential-logarithmic-functions&kind=vocabulary",
@@ -5425,6 +6525,28 @@ window.LIBRARY = {
           "name": "Rational Functions",
           "artifacts": [
             {
+              "title": "Rational Functions Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra2.rational-functions",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Rational Functions: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Rational Functions",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra2-rational-functions&kind=vocabulary",
               "type": "Printable",
@@ -5598,6 +6720,28 @@ window.LIBRARY = {
           "id": "sequences-series",
           "name": "Sequences & Series",
           "artifacts": [
+            {
+              "title": "Sequences & Series Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra2.sequences-series",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Sequences & Series: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Sequences & Series",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra2-sequences-series&kind=vocabulary",
@@ -5773,6 +6917,28 @@ window.LIBRARY = {
           "name": "Conic Sections",
           "artifacts": [
             {
+              "title": "Conic Sections Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra2.conic-sections",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Conic Sections: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Conic Sections",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra2-conic-sections&kind=vocabulary",
               "type": "Printable",
@@ -5946,6 +7112,28 @@ window.LIBRARY = {
           "id": "trigonometric-functions",
           "name": "Trigonometric Functions",
           "artifacts": [
+            {
+              "title": "Trigonometric Functions Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra2.trigonometric-functions",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Trigonometric Functions: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Trigonometric Functions",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra2-trigonometric-functions&kind=vocabulary",
@@ -6121,6 +7309,28 @@ window.LIBRARY = {
           "name": "Probability & Statistics",
           "artifacts": [
             {
+              "title": "Probability & Statistics Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=algebra2.probability-statistics",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Probability & Statistics: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Probability & Statistics",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=algebra2-probability-statistics&kind=vocabulary",
               "type": "Printable",
@@ -6291,6 +7501,28 @@ window.LIBRARY = {
           "id": "foundations-geometry",
           "name": "Foundations of Geometry",
           "artifacts": [
+            {
+              "title": "Foundations of Geometry Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=geometry-basics-reasoning",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Foundations of Geometry: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Foundations of Geometry",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=geometry-basics-reasoning&kind=vocabulary",
@@ -6572,6 +7804,28 @@ window.LIBRARY = {
           "name": "Angles and Parallel Lines",
           "artifacts": [
             {
+              "title": "Angles and Parallel Lines Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=geometry-angles-parallel-lines",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Angles and Parallel Lines: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Angles and Parallel Lines",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=geometry-angles-parallel-lines&kind=vocabulary",
               "type": "Printable",
@@ -6822,6 +8076,28 @@ window.LIBRARY = {
           "id": "transformations",
           "name": "Transformations",
           "artifacts": [
+            {
+              "title": "Transformations Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=geometry-transformations",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Transformations: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Transformations",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=geometry-transformations&kind=vocabulary",
@@ -7087,6 +8363,28 @@ window.LIBRARY = {
           "name": "Triangle Congruence",
           "artifacts": [
             {
+              "title": "Triangle Congruence Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=geometry-triangles-congruence",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Triangle Congruence: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Triangle Congruence",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=geometry-triangles-congruence&kind=vocabulary",
               "type": "Printable",
@@ -7337,6 +8635,28 @@ window.LIBRARY = {
           "name": "Triangle Relationships",
           "artifacts": [
             {
+              "title": "Triangle Relationships Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=geometry-triangle-relationships",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Triangle Relationships: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Triangle Relationships",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Triangle Angle Sum: Tear and Line Up",
               "path": "artifacts/motion-triangle-angle-sum/index.html?course=Geometry&unit=Triangle%20Relationships",
               "bankFormat": "interactive-math",
@@ -7585,6 +8905,28 @@ window.LIBRARY = {
           "id": "similarity",
           "name": "Similarity",
           "artifacts": [
+            {
+              "title": "Similarity Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=geometry-similarity",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Similarity: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Similarity",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=geometry-similarity&kind=vocabulary",
@@ -7836,6 +9178,28 @@ window.LIBRARY = {
           "id": "right-triangles-trigonometry",
           "name": "Right Triangles and Trigonometry",
           "artifacts": [
+            {
+              "title": "Right Triangles and Trigonometry Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=geometry-right-triangles-trigonometry",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Right Triangles and Trigonometry: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Right Triangles and Trigonometry",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Pythagorean Theorem: A Proof in Motion",
               "path": "artifacts/motion-pythagorean-proof/index.html?course=Geometry&unit=Right%20Triangles%20and%20Trigonometry",
@@ -8104,6 +9468,28 @@ window.LIBRARY = {
           "name": "Quadrilaterals and Polygons",
           "artifacts": [
             {
+              "title": "Quadrilaterals and Polygons Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=geometry-quadrilaterals-polygons",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Quadrilaterals and Polygons: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Quadrilaterals and Polygons",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
+            {
               "title": "Vocabulary Activities and Crosswords",
               "path": "worksheet-generator/printables.html#unit=geometry-quadrilaterals-polygons&kind=vocabulary",
               "type": "Printable",
@@ -8336,6 +9722,28 @@ window.LIBRARY = {
           "id": "circles",
           "name": "Circles",
           "artifacts": [
+            {
+              "title": "Circles Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=geometry-circles",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Circles: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Circles",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Circle Area: Unroll the Sectors",
               "path": "artifacts/motion-circle-area/index.html?course=Geometry&unit=Circles",
@@ -8616,6 +10024,28 @@ window.LIBRARY = {
           "id": "area-surface-area-volume",
           "name": "Area, Surface Area and Volume",
           "artifacts": [
+            {
+              "title": "Area, Surface Area and Volume Math Battle",
+              "path": "artifacts/math-battle/index.html#unit=geometry-area-surface-area-volume",
+              "thumb": "thumbs/math-battle.svg",
+              "gameModes": [
+                "Individual Review",
+                "Collaborative Challenges"
+              ],
+              "description": "Live class competition for Area, Surface Area and Volume: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+              "type": "Game",
+              "level": [
+                "CP2",
+                "CP1",
+                "Honors"
+              ],
+              "topics": [
+                "Area, Surface Area and Volume",
+                "Live competition",
+                "Whole class"
+              ],
+              "added": "2026-12-19"
+            },
             {
               "title": "Volume by Pouring: Cone, Sphere and Cylinder",
               "path": "artifacts/motion-volume-pour/index.html?course=Geometry&unit=Area%2C%20Surface%20Area%20and%20Volume",
@@ -8912,6 +10342,23 @@ window.LIBRARY = {
               "name": "Real Numbers and Exponents",
               "artifacts": [
                 {
+                  "title": "Real Numbers and Exponents Math Battle",
+                  "path": "artifacts/math-battle/index.html#unit=prealgebra.real-numbers-exponents",
+                  "thumb": "thumbs/math-battle.svg",
+                  "gameModes": [
+                    "Individual Review",
+                    "Collaborative Challenges"
+                  ],
+                  "description": "Live class competition for Real Numbers and Exponents: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+                  "type": "Game",
+                  "topics": [
+                    "Real Numbers and Exponents",
+                    "Live competition",
+                    "Whole class"
+                  ],
+                  "added": "2026-12-19"
+                },
+                {
                   "title": "Real Numbers and Exponents Cheat Sheet",
                   "path": "artifacts/prealgebra-real-numbers-exponents-cheat-sheet/worksheet.pdf",
                   "thumb": "thumbs/prealgebra-real-numbers-exponents-cheat-sheet.jpg",
@@ -8932,6 +10379,23 @@ window.LIBRARY = {
               "name": "Equations and Expressions",
               "artifacts": [
                 {
+                  "title": "Equations and Expressions Math Battle",
+                  "path": "artifacts/math-battle/index.html#unit=prealgebra.equations-expressions",
+                  "thumb": "thumbs/math-battle.svg",
+                  "gameModes": [
+                    "Individual Review",
+                    "Collaborative Challenges"
+                  ],
+                  "description": "Live class competition for Equations and Expressions: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+                  "type": "Game",
+                  "topics": [
+                    "Equations and Expressions",
+                    "Live competition",
+                    "Whole class"
+                  ],
+                  "added": "2026-12-19"
+                },
+                {
                   "title": "Equations and Expressions Cheat Sheet",
                   "path": "artifacts/prealgebra-equations-expressions-cheat-sheet/worksheet.pdf",
                   "thumb": "thumbs/prealgebra-equations-expressions-cheat-sheet.jpg",
@@ -8951,6 +10415,23 @@ window.LIBRARY = {
               "id": "linear-functional-relationships",
               "name": "Linear and Functional Relationships",
               "artifacts": [
+                {
+                  "title": "Linear and Functional Relationships Math Battle",
+                  "path": "artifacts/math-battle/index.html#unit=prealgebra.linear-functional-relationships",
+                  "thumb": "thumbs/math-battle.svg",
+                  "gameModes": [
+                    "Individual Review",
+                    "Collaborative Challenges"
+                  ],
+                  "description": "Live class competition for Linear and Functional Relationships: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+                  "type": "Game",
+                  "topics": [
+                    "Linear and Functional Relationships",
+                    "Live competition",
+                    "Whole class"
+                  ],
+                  "added": "2026-12-19"
+                },
                 {
                   "title": "Linear and Functional Relationships Matching Game",
                   "path": "worksheet-generator/match-game.html#unit=prealgebra-linear-functional-relationships",
@@ -8985,6 +10466,23 @@ window.LIBRARY = {
               "name": "Systems of Linear Equations",
               "artifacts": [
                 {
+                  "title": "Systems of Linear Equations Math Battle",
+                  "path": "artifacts/math-battle/index.html#unit=prealgebra.systems-linear-equations",
+                  "thumb": "thumbs/math-battle.svg",
+                  "gameModes": [
+                    "Individual Review",
+                    "Collaborative Challenges"
+                  ],
+                  "description": "Live class competition for Systems of Linear Equations: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+                  "type": "Game",
+                  "topics": [
+                    "Systems of Linear Equations",
+                    "Live competition",
+                    "Whole class"
+                  ],
+                  "added": "2026-12-19"
+                },
+                {
                   "title": "Systems of Equations Matching Game",
                   "path": "worksheet-generator/match-game.html#unit=prealgebra-systems-linear-equations&kind=sys",
                   "thumb": "thumbs/matching-sys.svg",
@@ -9018,6 +10516,23 @@ window.LIBRARY = {
               "name": "Patterns and Bivariate Data",
               "artifacts": [
                 {
+                  "title": "Patterns and Bivariate Data Math Battle",
+                  "path": "artifacts/math-battle/index.html#unit=prealgebra.patterns-bivariate-data",
+                  "thumb": "thumbs/math-battle.svg",
+                  "gameModes": [
+                    "Individual Review",
+                    "Collaborative Challenges"
+                  ],
+                  "description": "Live class competition for Patterns and Bivariate Data: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+                  "type": "Game",
+                  "topics": [
+                    "Patterns and Bivariate Data",
+                    "Live competition",
+                    "Whole class"
+                  ],
+                  "added": "2026-12-19"
+                },
+                {
                   "title": "Patterns and Bivariate Data Cheat Sheet",
                   "path": "artifacts/prealgebra-patterns-bivariate-data-cheat-sheet/worksheet.pdf",
                   "thumb": "thumbs/prealgebra-patterns-bivariate-data-cheat-sheet.jpg",
@@ -9037,6 +10552,23 @@ window.LIBRARY = {
               "id": "congruence-similarity",
               "name": "Congruence and Similarity",
               "artifacts": [
+                {
+                  "title": "Congruence and Similarity Math Battle",
+                  "path": "artifacts/math-battle/index.html#unit=prealgebra.congruence-similarity",
+                  "thumb": "thumbs/math-battle.svg",
+                  "gameModes": [
+                    "Individual Review",
+                    "Collaborative Challenges"
+                  ],
+                  "description": "Live class competition for Congruence and Similarity: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+                  "type": "Game",
+                  "topics": [
+                    "Congruence and Similarity",
+                    "Live competition",
+                    "Whole class"
+                  ],
+                  "added": "2026-12-19"
+                },
                 {
                   "title": "Triangle Angle Sum: Tear and Line Up",
                   "path": "artifacts/motion-triangle-angle-sum/index.html?course=8th%20Grade%20Math&unit=Congruence%20and%20Similarity",
@@ -9086,6 +10618,23 @@ window.LIBRARY = {
               "id": "geometry-applications",
               "name": "Geometry",
               "artifacts": [
+                {
+                  "title": "Geometry Math Battle",
+                  "path": "artifacts/math-battle/index.html#unit=prealgebra.geometry-applications",
+                  "thumb": "thumbs/math-battle.svg",
+                  "gameModes": [
+                    "Individual Review",
+                    "Collaborative Challenges"
+                  ],
+                  "description": "Live class competition for Geometry: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+                  "type": "Game",
+                  "topics": [
+                    "Geometry",
+                    "Live competition",
+                    "Whole class"
+                  ],
+                  "added": "2026-12-19"
+                },
                 {
                   "title": "Volume by Pouring: Cone, Sphere and Cylinder",
                   "path": "artifacts/motion-volume-pour/index.html?course=8th%20Grade%20Math&unit=Geometry",
@@ -9165,12 +10714,47 @@ window.LIBRARY = {
     {
       "id": "algebraic-expressions-integers",
       "name": "Algebraic Expressions and Integers",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Algebraic Expressions and Integers Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.algebraic-expressions-integers",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Algebraic Expressions and Integers: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Algebraic Expressions and Integers",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "one-step-equations-inequalities",
       "name": "Solving One-Step Equations and Inequalities",
       "artifacts": [
+        {
+          "title": "Solving One-Step Equations and Inequalities Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.one-step-equations-inequalities",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Solving One-Step Equations and Inequalities: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Solving One-Step Equations and Inequalities",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Inequality Matching Game: Solving One-Step Equations and Inequalities",
           "path": "worksheet-generator/match-game.html#unit=prealgebra7-one-step-equations-inequalities&kind=ineq",
@@ -9189,22 +10773,93 @@ window.LIBRARY = {
     {
       "id": "decimals-equations",
       "name": "Decimals and Equations",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Decimals and Equations Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.decimals-equations",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Decimals and Equations: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Decimals and Equations",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "factors-fractions-exponents",
       "name": "Factors, Fractions, and Exponents",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Factors, Fractions, and Exponents Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.factors-fractions-exponents",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Factors, Fractions, and Exponents: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Factors, Fractions, and Exponents",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "operations-fractions",
       "name": "Operations with Fractions",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Operations with Fractions Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.operations-fractions",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Operations with Fractions: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Operations with Fractions",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "ratios-proportions-percentages",
       "name": "Ratios, Proportions, and Percentages",
       "artifacts": [
+        {
+          "title": "Ratios, Proportions, and Percentages Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.ratios-proportions-percentages",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Ratios, Proportions, and Percentages: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Ratios, Proportions, and Percentages",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Fraction, Decimal and Percent Matching Game",
           "path": "worksheet-generator/match-game.html#unit=prealgebra7-ratios-proportions-percentages&kind=fdp",
@@ -9238,6 +10893,23 @@ window.LIBRARY = {
       "name": "Solving Equations and Inequalities",
       "artifacts": [
         {
+          "title": "Solving Equations and Inequalities Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.solving-equations-inequalities",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Solving Equations and Inequalities: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Solving Equations and Inequalities",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
+        {
           "title": "Inequality Matching Game: Solving Equations and Inequalities",
           "path": "worksheet-generator/match-game.html#unit=prealgebra7-solving-equations-inequalities&kind=ineq",
           "thumb": "thumbs/matching-ineq.svg",
@@ -9257,6 +10929,23 @@ window.LIBRARY = {
       "name": "Linear Functions and Graphing",
       "artifacts": [
         {
+          "title": "Linear Functions and Graphing Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.linear-functions-graphing",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Linear Functions and Graphing: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Linear Functions and Graphing",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
+        {
           "title": "Linear Functions and Graphing Matching Game",
           "path": "worksheet-generator/match-game.html#unit=prealgebra7-linear-functions-graphing",
           "thumb": "thumbs/matching-function.svg",
@@ -9275,6 +10964,23 @@ window.LIBRARY = {
       "id": "spatial-thinking",
       "name": "Spatial Thinking",
       "artifacts": [
+        {
+          "title": "Spatial Thinking Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.spatial-thinking",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Spatial Thinking: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Spatial Thinking",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Triangle Angle Sum: Tear and Line Up",
           "path": "artifacts/motion-triangle-angle-sum/index.html?course=7th%20Grade%20Math&unit=Spatial%20Thinking",
@@ -9296,6 +11002,23 @@ window.LIBRARY = {
       "id": "area-volume",
       "name": "Area and Volume",
       "artifacts": [
+        {
+          "title": "Area and Volume Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.area-volume",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Area and Volume: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Area and Volume",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Volume by Pouring: Cone, Sphere and Cylinder",
           "path": "artifacts/motion-volume-pour/index.html?course=7th%20Grade%20Math&unit=Area%20and%20Volume",
@@ -9352,6 +11075,23 @@ window.LIBRARY = {
       "name": "Right Triangles in Algebra",
       "artifacts": [
         {
+          "title": "Right Triangles in Algebra Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.right-triangles-algebra",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Right Triangles in Algebra: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Right Triangles in Algebra",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
+        {
           "title": "Pythagorean Theorem: A Proof in Motion",
           "path": "artifacts/motion-pythagorean-proof/index.html?course=7th%20Grade%20Math&unit=Right%20Triangles%20in%20Algebra",
           "bankFormat": "interactive-math",
@@ -9373,6 +11113,23 @@ window.LIBRARY = {
       "name": "Data Analysis and Probability",
       "artifacts": [
         {
+          "title": "Data Analysis and Probability Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.data-analysis-probability",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Data Analysis and Probability: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Data Analysis and Probability",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
+        {
           "title": "Data Display Matching Game",
           "path": "worksheet-generator/match-game.html#unit=prealgebra7-data-analysis-probability&kind=data",
           "thumb": "thumbs/matching-data.svg",
@@ -9391,6 +11148,23 @@ window.LIBRARY = {
       "id": "nonlinear-functions-polynomials",
       "name": "Nonlinear Functions and Polynomials",
       "artifacts": [
+        {
+          "title": "Nonlinear Functions and Polynomials Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=prealgebra7.nonlinear-functions-polynomials",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Nonlinear Functions and Polynomials: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Nonlinear Functions and Polynomials",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Nonlinear Functions and Polynomials Matching Game",
           "path": "worksheet-generator/match-game.html#unit=prealgebra7-nonlinear-functions-polynomials",
@@ -9420,6 +11194,23 @@ window.LIBRARY = {
       "id": "ratios-rates-percent-proportions",
       "name": "Ratios, Rate, Percent and Proportions",
       "artifacts": [
+        {
+          "title": "Ratios, Rate, Percent and Proportions Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=math6.ratios-rates-percent-proportions",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Ratios, Rate, Percent and Proportions: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Ratios, Rate, Percent and Proportions",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Fraction, Decimal and Percent Matching Game",
           "path": "worksheet-generator/match-game.html#unit=math6-ratios-rates-percent-proportions&kind=fdp",
@@ -9451,22 +11242,93 @@ window.LIBRARY = {
     {
       "id": "fractions-decimals-operations",
       "name": "Operations of Fractions and Decimals",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Operations of Fractions and Decimals Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=math6.fractions-decimals-operations",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Operations of Fractions and Decimals: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Operations of Fractions and Decimals",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "rational-numbers",
       "name": "Rational Numbers",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Rational Numbers Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=math6.rational-numbers",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Rational Numbers: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Rational Numbers",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "expressions-equations",
       "name": "Expressions and Equations",
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "Expressions and Equations Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=math6.expressions-equations",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Expressions and Equations: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Expressions and Equations",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        }
+      ]
     },
     {
       "id": "inequalities",
       "name": "Inequalities",
       "artifacts": [
+        {
+          "title": "Inequalities Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=math6.inequalities",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Inequalities: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Inequalities",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Inequality Matching Game",
           "path": "worksheet-generator/match-game.html#unit=math6-inequalities&kind=ineq",
@@ -9486,6 +11348,23 @@ window.LIBRARY = {
       "id": "geometry",
       "name": "Geometry",
       "artifacts": [
+        {
+          "title": "Geometry Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=math6.geometry",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Geometry: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Geometry",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "3D Nets: Fold and Unfold",
           "path": "artifacts/motion-nets-fold/index.html?course=6th%20Grade%20Math&unit=Geometry",
@@ -9508,6 +11387,23 @@ window.LIBRARY = {
       "id": "data-displays",
       "name": "Data Displays",
       "artifacts": [
+        {
+          "title": "Data Displays Math Battle",
+          "path": "artifacts/math-battle/index.html#unit=math6.data-displays",
+          "thumb": "thumbs/math-battle.svg",
+          "gameModes": [
+            "Individual Review",
+            "Collaborative Challenges"
+          ],
+          "description": "Live class competition for Data Displays: students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit's question bank.",
+          "type": "Game",
+          "topics": [
+            "Data Displays",
+            "Live competition",
+            "Whole class"
+          ],
+          "added": "2026-12-19"
+        },
         {
           "title": "Data Display Matching Game",
           "path": "worksheet-generator/match-game.html#unit=math6-data-displays&kind=data",

@@ -19,6 +19,7 @@
     if (window.MK_GAME_CAPABILITIES) return window.MK_GAME_CAPABILITIES.canShare(activity);
     if (!activity) return false;
     if (/^artifacts\/geometry-congruence-proofs\/index\.html$/.test(activity.path || '')) return true;
+    if (/^artifacts\/math-battle\//.test(activity.path || '')) return false; // the teacher shares Math Battle's room link from the game itself
     if (/^worksheet-generator\/algebra2-game\.html\?/i.test(activity.path || '')) return /[?&]game=(flashcards|picture-reveal|detective|escape-room)(?:&|$)/i.test(activity.path);
     if (/^worksheet-generator\//i.test(activity.path || '')) return false;
     if (/jeopardy|showdown|connect-four|inequality-four|tic-tac-toe/i.test(activity.path || '')) return false;

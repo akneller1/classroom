@@ -105,24 +105,36 @@
     MB_loadBank((err, topics) => {
       BANK = topics || [];
       topicSel.innerHTML = "";
+      const ORDER = ["6th Grade Math", "7th Grade Math", "8th Grade Math", "Algebra 1", "Geometry", "Algebra 2", "Precalculus", "Calculus", "Statistics", "Discrete Math"];
       const courses = [];
       BANK.forEach((t) => { if (courses.indexOf(t.course) < 0) courses.push(t.course); });
+      courses.sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
       courses.forEach((c) => {
         const g = document.createElement("optgroup"); g.label = c;
         BANK.filter((t) => t.course === c).forEach((t) => g.appendChild(new Option(t.name, t.id)));
         topicSel.appendChild(g);
       });
       const own = document.createElement("optgroup"); own.label = "Other"; own.appendChild(new Option("My own questions (paste them in)", "custom")); topicSel.appendChild(own);
-      const want = params.get("unit");
+      // Unit listings link here as index.html#unit=<id>; ?unit=<id> works too.
+      const want = params.get("unit") || new URLSearchParams(location.hash.replace(/^#/, "")).get("unit");
       topicSel.value = want && findTopic(want) ? want : findTopic("algebra1-systems-of-equations") ? "algebra1-systems-of-equations" : (BANK[0] ? BANK[0].id : "custom");
       if (err) $("bankNote").textContent = "The question bank didn't load (" + err + "). Reload to try again, or paste your own questions.";
       fillLevels();
     });
+    let loadingFor = "";
     function fillLevels() {
       const t = findTopic(topicSel.value), prev = levelSel.value;
+      if (t && t.needsLoad) {
+        if (loadingFor === t.id) return;
+        loadingFor = t.id;
+        $("skillsBox").hidden = true; $("setupMsg").textContent = "Loading " + t.name + " questions…";
+        t.load().then(() => { loadingFor = ""; $("setupMsg").textContent = ""; if (topicSel.value === t.id) fillLevels(); },
+          (e) => { loadingFor = ""; $("setupMsg").textContent = "Couldn't load that unit's questions (" + e.message + "). Pick it again to retry."; });
+        return;
+      }
       levelSel.innerHTML = "";
       if (!t) { levelSel.add(new Option("Mixed", "Mixed")); levelSel.disabled = true; }
-      else { levelSel.disabled = false; t.levels.forEach((l) => levelSel.add(new Option(l === "Mixed" ? "Mixed (all levels)" : l, l))); levelSel.value = prev && t.levels.indexOf(prev) >= 0 ? prev : "CP1"; }
+      else { levelSel.disabled = false; t.levels.forEach((l) => levelSel.add(new Option(t.levelNames ? t.levelNames[l] : l === "Mixed" ? "Mixed (all levels)" : l, l))); levelSel.value = prev && t.levels.indexOf(prev) >= 0 ? prev : "CP1"; }
       $("customBox").hidden = topicSel.value !== "custom";
       $("answersRow").hidden = !t; $("bankNote").hidden = !t && BANK.length > 0;
       $("skillsBox").hidden = !t;
@@ -163,7 +175,7 @@
         S.topic = MB_customTopic(qs);
       } else {
         S.topic = findTopic(settings.topicId);
-        if (!S.topic) { $("setupMsg").textContent = "Wait for the question bank to load, then pick a unit."; return; }
+        if (!S.topic || S.topic.needsLoad) { $("setupMsg").textContent = "Wait for the questions to load, then try again."; return; }
         if (!settings.skills.length) { $("setupMsg").textContent = "Pick at least one skill."; return; }
         if (!S.topic.generate(settings.level, settings)) { $("setupMsg").textContent = "The bank has no game questions for those skills at this level. Try another level or more skills."; return; }
       }
@@ -255,7 +267,7 @@
     function publicTeams() { return S.settings.style === "teams" ? TEAMS.slice(0, S.settings.teamCount) : []; }
     function sendWelcome(p) {
       send(p, { t: "welcome", token: p.token, name: p.name, emoji: p.emoji, team: p.team, teams: publicTeams(), canReroll: !p.rerolled && S.phase === "lobby",
-        mode: S.settings ? S.settings.mode : "race", phase: S.phase, paused: S.paused, score: p.score, streak: p.streak, steals: p.steals, powers: powers(p) });
+        mode: S.settings ? S.settings.mode : "race", phase: S.phase, paused: S.paused, score: p.score, streak: p.streak, steals: p.steals, powers: powers(p), levelNames: S.topic && S.topic.levelNames ? S.topic.levelNames : null });
     }
 
     function handle(p, m) {
@@ -770,6 +782,8 @@
       document.documentElement.style.setProperty("--team", t ? t.color : "#6366f1");
       $("meStealsWrap").hidden = C.mode !== "territory";
       $("meScoreIcon").textContent = SCORE_ICON[C.mode] || "⭐";
+      const names = me.levelNames || { CP2: "CP2", CP1: "CP1", Honors: "Honors" }, words = { CP2: "Warm-up", CP1: "Standard", Honors: "Challenge" };
+      document.querySelectorAll("#s-bounty small[data-level]").forEach((el) => { const l = el.dataset.level; el.textContent = names[l] === words[l] ? names[l] : words[l] + " (" + names[l] + ")"; });
       $("meScoreWrap").title = { boss: "Damage dealt", bounty: "Points" }[C.mode] || "Correct answers";
       paintStats();
     }
