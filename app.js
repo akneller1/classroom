@@ -400,7 +400,7 @@
       (on ? STAR_ON : STAR) + '<span>' + (on ? 'Saved' : 'Save') + '</span></button>';
   }
 
-  function activityUrl(a) { var path=a.path||''; if (/^artifacts\/postit-games\/[a-z0-9-]+\/index\.html(?:#[a-z0-9=&.%,_-]+)?$/.test(path)) return path; if (/^\/?artifacts\/(multiple-drop|times-table-sorter|input-output-grid|relations-functions-variable-sort)\/index\.html(?:\?rules=linear)?$/.test(path)) return path; if (/^\/?grade[1-5]\//.test(path)) return path; if (path === 'artifacts/motion-make-a-ten/index.html') return path; /* shared by the Grades 1-3 catalogs, which activity.html does not load */ if (/^worksheet-generator\/plot-practice\.html\?course=grade[1-5]&unit=[a-z0-9-]+$/.test(path)) return path; /* elementary Graphing Practice opens directly, as on the unit pages: activity.html only knows the courses in data.js */ if (/^https:\/\//i.test(path) || /^\/grade5\//.test(path) || /^financial\//.test(path) || /^artifacts\/financial-algebra-/.test(path)) return path; if (path === 'artifacts/relations-functions-function-machine-factory/index.html' || path === 'artifacts/polynomials-garden-planner/index.html' || path === 'artifacts/exponential-functions-outbreak-simulator/index.html' || path === 'artifacts/geometry-shipwreck-salvage/index.html') return path; if (/^artifacts\/math-arcade\/index\.html\?game=(rocket|inequality|laser|mirror|cannon|portal|catapult)$/.test(path)) return path; return /^worksheet-generator\/[a-z0-9_\-/]+\.html(#unit=[a-z0-9\-]+(&kind=[a-z]+)?)?$/i.test(path) || /^worksheet-generator\/(approved-flashcards|approved-games|grade-practice|middle-school-game|algebra2-game|algebra2-practice|bank-printable|course-game|course-activity|asteroid-blaster)\.html\?[a-z0-9_=&%\-]+$/i.test(path) ? path : 'activity.html?path=' + encodeURIComponent(path); }
+  function activityUrl(a) { var path=a.path||''; if (/^artifacts\/math-battle\/index\.html#unit=(grade[1-5]|financial-algebra)\./.test(path)) return path; /* integrated courses open directly, like their other activities: activity.html only knows the courses in data.js */ if (/^artifacts\/postit-games\/[a-z0-9-]+\/index\.html(?:#[a-z0-9=&.%,_-]+)?$/.test(path)) return path; if (/^\/?artifacts\/(multiple-drop|times-table-sorter|input-output-grid|relations-functions-variable-sort)\/index\.html(?:\?rules=linear)?$/.test(path)) return path; if (/^\/?grade[1-5]\//.test(path)) return path; if (path === 'artifacts/motion-make-a-ten/index.html') return path; /* shared by the Grades 1-3 catalogs, which activity.html does not load */ if (/^worksheet-generator\/plot-practice\.html\?course=grade[1-5]&unit=[a-z0-9-]+$/.test(path)) return path; /* elementary Graphing Practice opens directly, as on the unit pages: activity.html only knows the courses in data.js */ if (/^https:\/\//i.test(path) || /^\/grade5\//.test(path) || /^financial\//.test(path) || /^artifacts\/financial-algebra-/.test(path)) return path; if (path === 'artifacts/relations-functions-function-machine-factory/index.html' || path === 'artifacts/polynomials-garden-planner/index.html' || path === 'artifacts/exponential-functions-outbreak-simulator/index.html' || path === 'artifacts/geometry-shipwreck-salvage/index.html') return path; if (/^artifacts\/math-arcade\/index\.html\?game=(rocket|inequality|laser|mirror|cannon|portal|catapult)$/.test(path)) return path; return /^worksheet-generator\/[a-z0-9_\-/]+\.html(#unit=[a-z0-9\-]+(&kind=[a-z]+)?)?$/i.test(path) || /^worksheet-generator\/(approved-flashcards|approved-games|grade-practice|middle-school-game|algebra2-game|algebra2-practice|bank-printable|course-game|course-activity|asteroid-blaster)\.html\?[a-z0-9_=&%\-]+$/i.test(path) ? path : 'activity.html?path=' + encodeURIComponent(path); }
 
   function actionLabel(a) {
     if (activityFormat(a) === 'projects') return 'Open project';
@@ -1558,7 +1558,26 @@
   window.addEventListener('mk-banks-ready', function () { if (!query && resolve(token).name === 'unit') render(true); });
 
   /* ---------- start ---------- */
+  /* Math Battle in every unit of the courses assembled from the FinancialAlgebra repository (Grades 1-5 and
+     Financial Algebra), whose units are added by course-integrations.js and the grade catalogs, not data.js.
+     The data.js courses list it in data.js. */
+  function addMathBattle() {
+    (L.courses || []).forEach(function (c) {
+      if (!/^(grade[1-5]|financial-algebra)$/.test(c.id)) return;
+      (c.units || []).forEach(function (u) {
+        if (!u.artifacts) u.artifacts = [];
+        var path = 'artifacts/math-battle/index.html#unit=' + c.id + '.' + u.id;
+        if (u.artifacts.some(function (a) { return a.path === path; })) return;
+        u.artifacts.push({ title: u.name + ' Math Battle', path: path, thumb: 'thumbs/math-battle.svg', type: 'Game',
+          gameModes: ['Individual Review', 'Collaborative Challenges'],
+          description: 'Live class competition for ' + u.name + ': students join from their Chromebooks with a room code and a random nickname, with no names or sign-in. Play Rocket Race, Territory Capture, Boss Battle or Bounty Board, in teams or solo, with questions from this unit\'s question bank.',
+          topics: [u.name, 'Live competition', 'Whole class'], added: '2026-12-19' });
+      });
+    });
+  }
+
   (function init() {
+    addMathBattle();
     var foot = document.getElementById('foot');
     if (foot) foot.textContent = L.footer || '';
     var bn = document.getElementById('brandName');

@@ -105,7 +105,8 @@
     MB_loadBank((err, topics) => {
       BANK = topics || [];
       topicSel.innerHTML = "";
-      const ORDER = ["6th Grade Math", "7th Grade Math", "8th Grade Math", "Algebra 1", "Geometry", "Algebra 2", "Precalculus", "Calculus", "Statistics", "Discrete Math"];
+      const ORDER = ["1st Grade Math", "2nd Grade Math", "3rd Grade Math", "4th Grade Math", "5th Grade Math", "6th Grade Math", "7th Grade Math", "8th Grade Math",
+        "Algebra 1", "Geometry", "Algebra 2", "Financial Algebra", "Precalculus", "Calculus", "Statistics", "Discrete Math"];
       const courses = [];
       BANK.forEach((t) => { if (courses.indexOf(t.course) < 0) courses.push(t.course); });
       courses.sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
@@ -134,7 +135,11 @@
       }
       levelSel.innerHTML = "";
       if (!t) { levelSel.add(new Option("Mixed", "Mixed")); levelSel.disabled = true; }
-      else { levelSel.disabled = false; t.levels.forEach((l) => levelSel.add(new Option(t.levelNames ? t.levelNames[l] : l === "Mixed" ? "Mixed (all levels)" : l, l))); levelSel.value = prev && t.levels.indexOf(prev) >= 0 ? prev : "CP1"; }
+      else {
+        levelSel.disabled = t.levels.length < 2;
+        t.levels.forEach((l) => levelSel.add(new Option(t.levelNames ? t.levelNames[l] : l === "Mixed" ? "Mixed (all levels)" : l, l)));
+        levelSel.value = prev && t.levels.indexOf(prev) >= 0 ? prev : t.levels.indexOf("CP1") >= 0 ? "CP1" : t.levels[0];
+      }
       $("customBox").hidden = topicSel.value !== "custom";
       $("answersRow").hidden = !t; $("bankNote").hidden = !t && BANK.length > 0;
       $("skillsBox").hidden = !t;
@@ -177,6 +182,7 @@
         S.topic = findTopic(settings.topicId);
         if (!S.topic || S.topic.needsLoad) { $("setupMsg").textContent = "Wait for the questions to load, then try again."; return; }
         if (!settings.skills.length) { $("setupMsg").textContent = "Pick at least one skill."; return; }
+        if (mode === "bounty" && ["CP2", "CP1", "Honors"].some((l) => S.topic.levels.indexOf(l) < 0)) { $("setupMsg").textContent = "Bounty Board needs easier, standard and harder questions, and this unit's game questions are mostly at one level. Try another game."; return; }
         if (!S.topic.generate(settings.level, settings)) { $("setupMsg").textContent = "The bank has no game questions for those skills at this level. Try another level or more skills."; return; }
       }
       $("setupMsg").textContent = "";

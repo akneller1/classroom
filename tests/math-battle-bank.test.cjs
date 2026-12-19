@@ -12,9 +12,9 @@ function loadBattleBank() {
   const ctx = vm.createContext(Object.assign(env, { window: env, document: {}, MK_MATH_DISPLAY: env.MK_MATH_DISPLAY || { html: (s) => String(s) } }));
   ctx.window = ctx;
   // The approved-bank scripts the game loads after the generator bank, and a fetch that reads the repo.
-  for (const f of ['data.js', 'course-catalog.js', 'question-bank-adapter.js', 'resource-eligibility.js', 'approved-game-items.js', 'question-bank-loader.js']) {
-    const want = { 'data.js': 'LIBRARY', 'course-catalog.js': 'MK_COURSE_CATALOG', 'question-bank-adapter.js': 'MK_QUESTION_BANKS', 'resource-eligibility.js': 'MK_RESOURCE_ELIGIBILITY', 'approved-game-items.js': 'MK_APPROVED_GAME_ITEMS', 'question-bank-loader.js': 'MK_BANK_LOADER' }[f];
-    if (!ctx[want]) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
+  for (const f of ['data.js', 'course-integrations.js', 'course-catalog.js', 'question-bank-adapter.js', 'resource-eligibility.js', 'approved-game-items.js', 'question-bank-loader.js']) {
+    const want = { 'data.js': 'LIBRARY', 'course-integrations.js': 'MK_COURSE_INTEGRATIONS_LOADED', 'course-catalog.js': 'MK_COURSE_CATALOG', 'question-bank-adapter.js': 'MK_QUESTION_BANKS', 'resource-eligibility.js': 'MK_RESOURCE_ELIGIBILITY', 'approved-game-items.js': 'MK_APPROVED_GAME_ITEMS', 'question-bank-loader.js': 'MK_BANK_LOADER' }[f];
+    if (!ctx[want]) { vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f }); if (f === 'course-integrations.js') ctx.MK_COURSE_INTEGRATIONS_LOADED = true; }
   }
   ctx.fetch = (url) => { const file = path.join(root, url.replace(/^(\.\.\/)+/, '')); return Promise.resolve({ ok: fs.existsSync(file), json: () => Promise.resolve(JSON.parse(fs.readFileSync(file, 'utf8'))) }); };
   vm.runInContext(fs.readFileSync(path.join(root, 'artifacts', 'math-battle', 'bank-topics.js'), 'utf8'), ctx);
@@ -62,7 +62,8 @@ test('every other course comes from its approved question bank, unit by unit', a
   const ctx = loadBattleBank();
   let topics = null;
   ctx.MB_loadBank((err, t) => { topics = t; });
-  const approved = topics.filter((t) => t.needsLoad);
+  // Grades 1-5 and Financial Algebra are assembled into the site when it is published (see their own tests).
+  const approved = topics.filter((t) => t.needsLoad && !/^(grade[1-5]|financial-algebra)\./.test(t.id));
   const courses = new Set(approved.map((t) => t.course));
   for (const name of ['6th Grade Math', '7th Grade Math', '8th Grade Math', 'Algebra 2', 'Precalculus', 'Calculus', 'Statistics', 'Discrete Math']) assert.ok(courses.has(name), 'missing course ' + name);
   let checked = 0;
@@ -89,9 +90,10 @@ test('every other course comes from its approved question bank, unit by unit', a
 
 test('typed answers match the way students write them', () => {
   const same = loadBattleBank().MB_sameAnswer;
-  for (const [given, key] of [['pi/2', 'π/2'], ['72.5', '72.5%'], ['1000', '1,000'], ['-3', '−3'], ['1/2', '0.5'], ['$12.50', '12.50'], ['45', '45°'], [' 7 ', '7'], ['x = 4', '4'], ['sqrt3', '√3']])
+  for (const [given, key] of [['pi/2', 'π/2'], ['72.5', '72.5%'], ['1000', '1,000'], ['-3', '−3'], ['1/2', '0.5'], ['$12.50', '12.50'], ['45', '45°'], [' 7 ', '7'], ['x = 4', '4'], ['sqrt3', '√3'],
+    ['3', '3 stickers'], ['3 stickers', '3 stickers'], ['3 sticker', '3 stickers'], ['1 1/4', '1 1/4'], ['1.25', '1 1/4'], ['5/4', '1 1/4'], ['12', '12 cm'], ['12cm', '12 cm']])
     assert.equal(same(given, key), true, given + ' should match ' + key);
-  for (const [given, key] of [['3', '-3'], ['1/3', '0.33'], ['', '0'], ['12', '1,200']])
+  for (const [given, key] of [['3', '-3'], ['1/3', '0.33'], ['', '0'], ['12', '1,200'], ['11/4', '1 1/4'], ['3 apples', '3 stickers'], ['4', '3 stickers'], ['12 m', '12 cm']])
     assert.equal(same(given, key), false, given + ' should not match ' + key);
 });
 
@@ -101,6 +103,7 @@ test('every unit of every course lists Math Battle, preselecting a unit the game
   ctx.MB_loadBank((err, t) => { ids = new Set(t.map((x) => x.id)); });
   let units = 0;
   for (const c of ctx.LIBRARY.courses) for (const u of c.units || []) {
+    if (/^(grade[1-5]|financial-algebra)$/.test(c.id)) continue; // app.js adds these courses' listings (next test)
     units++;
     const battle = (u.artifacts || []).filter((a) => a.path.startsWith('artifacts/math-battle/'));
     assert.equal(battle.length, 1, c.id + '/' + u.id + ': expected one Math Battle listing');
@@ -109,4 +112,39 @@ test('every unit of every course lists Math Battle, preselecting a unit the game
     assert.deepEqual([...battle[0].gameModes], ['Individual Review', 'Collaborative Challenges']);
   }
   assert.ok(units >= 90);
+});
+
+test('Financial Algebra uses its own game banks, the same questions its games use', async () => {
+  const ctx = loadBattleBank();
+  let topics = null;
+  ctx.MB_loadBank((err, t) => { topics = t; });
+  const fa = topics.filter((t) => /^financial-algebra\./.test(t.id));
+  assert.ok(fa.length >= 10, 'expected Financial Algebra units, got ' + fa.length);
+  let units = 0;
+  for (const t of fa) {
+    if (!fs.existsSync(path.join(root, 'financial', 'banks', t.id.split('.')[1] + '.json'))) continue; // units 11-15 are built when the site is published
+    await t.load(); units++;
+    assert.ok(t.skills.length > 0 && t.levels.includes('Mixed'), t.id);
+    for (const lv of t.levels) for (let i = 0; i < 4; i++) {
+      const p = t.generate(lv, {});
+      assert.equal(p.kind, 'choice-html');
+      p.choicesHtml.forEach((_, k) => assert.equal(p.check({ index: k }), k === p.key, t.id + ': option ' + k));
+      assert.ok(!/\*\*/.test(p.html), t.id + ': markdown left in the question');
+    }
+  }
+  assert.ok(units >= 10, 'checked ' + units + ' Financial Algebra units');
+});
+
+test('app.js lists Math Battle in every unit of Grades 1-5 and Financial Algebra, opening it directly', () => {
+  const src = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const fn = src.match(/function addMathBattle\(\) \{[\s\S]*?\n  \}\n/);
+  assert.ok(fn, 'addMathBattle missing from app.js');
+  assert.ok(/\(function init\(\) \{\s*addMathBattle\(\);/.test(src), 'init must add the listings before the first render');
+  const L = { courses: [{ id: 'grade3', units: [{ id: 'area', name: 'Area', artifacts: [] }] }, { id: 'financial-algebra', units: [{ id: 'income', name: 'Careers & Income' }] }, { id: 'algebra', units: [{ id: 'x', name: 'X', artifacts: [] }] }] };
+  vm.runInNewContext(fn[0] + 'addMathBattle(); addMathBattle();', { L });
+  assert.deepEqual(L.courses[0].units[0].artifacts.map((a) => a.path), ['artifacts/math-battle/index.html#unit=grade3.area']);
+  assert.equal(L.courses[1].units[0].artifacts[0].path, 'artifacts/math-battle/index.html#unit=financial-algebra.income');
+  assert.equal(L.courses[2].units[0].artifacts.length, 0, 'data.js courses list Math Battle in data.js');
+  assert.deepEqual([...L.courses[0].units[0].artifacts[0].gameModes], ['Individual Review', 'Collaborative Challenges']);
+  assert.ok(/math-battle\\\/index\\\.html#unit=\(grade\[1-5\]\|financial-algebra\)/.test(src), 'activityUrl must open these listings directly');
 });
