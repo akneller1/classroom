@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../worksheet-generator/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../worksheet-generator/core/math-display.css">
 <link rel="stylesheet" href="game.css">
 </head>
 <body>
@@ -96,9 +98,16 @@
       <fieldset>
         <legend>Math</legend>
         <div class="row">
-          <label>Topic <select id="topicSel"></select></label>
+          <label>Unit <select id="topicSel"><option>Loading the question bank…</option></select></label>
           <label>Level <select id="levelSel"></select></label>
+          <label id="answersRow">Answers <select id="answersSel"><option value="typed">Typed (multiple choice when a question can't be typed)</option><option value="choice">Multiple choice</option></select></label>
         </div>
+        <details id="skillsBox" hidden>
+          <summary>Skills: <b id="skillsCount">all</b> <span class="fine-inline">(uncheck anything you haven't taught yet)</span></summary>
+          <div class="skill-tools"><button type="button" class="linkish" id="skillsAll">Select all</button> · <button type="button" class="linkish" id="skillsNone">Clear all</button></div>
+          <div class="skill-list" id="skillList"></div>
+        </details>
+        <p class="fine left" id="bankNote">Questions come from the Mr. K's Classroom question bank, the same verified problems used by the unit games, worksheets and assessments.</p>
         <div id="customBox" hidden>
           <label for="customText">Your questions, one per line: <code>question | answer</code>. For multiple choice add wrong answers: <code>question | right | wrong | wrong</code></label>
           <textarea id="customText" rows="6" placeholder="What is 3/4 as a percent? | 75%&#10;Slope of y = 2x + 5? | 2&#10;Which is prime? | 17 | 15 | 21 | 27"></textarea>
@@ -168,6 +177,7 @@
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script src="names.js"></script>
 <script src="topics.js"></script>
+<script src="bank-topics.js"></script>
 <script src="net.js"></script>
 <script src="game.js"></script>
 </body>

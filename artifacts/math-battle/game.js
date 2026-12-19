@@ -14,7 +14,7 @@
     { name: "Team Jungle", color: "#22c55e", emoji: "🌴" },
     { name: "Team Sunburst", color: "#f59e0b", emoji: "☀️" }
   ];
-  const WRONG_WAIT = 3000, SKIP_WAIT = 3000, CLAIM_SECONDS = 12;
+  const WRONG_WAIT = 4000, SKIP_WAIT = 3000, CLAIM_SECONDS = 12;
   const COLS = 10, ROWS = 6;
 
   function show(rootId, screenId) {
@@ -92,16 +92,41 @@
 
     /* ---- setup form ---- */
     const topicSel = $("topicSel"), levelSel = $("levelSel");
-    MB_TOPICS.forEach((t) => topicSel.add(new Option(t.course + ": " + t.name, t.id)));
-    topicSel.add(new Option("My own questions (paste them in)", "custom"));
+    let BANK = [];
+    const findTopic = (id) => BANK.find((t) => t.id === id);
+    MB_loadBank((err, topics) => {
+      BANK = topics || [];
+      topicSel.innerHTML = "";
+      const courses = [];
+      BANK.forEach((t) => { if (courses.indexOf(t.course) < 0) courses.push(t.course); });
+      courses.forEach((c) => {
+        const g = document.createElement("optgroup"); g.label = c;
+        BANK.filter((t) => t.course === c).forEach((t) => g.appendChild(new Option(t.name, t.id)));
+        topicSel.appendChild(g);
+      });
+      const own = document.createElement("optgroup"); own.label = "Other"; own.appendChild(new Option("My own questions (paste them in)", "custom")); topicSel.appendChild(own);
+      const want = params.get("unit");
+      topicSel.value = want && findTopic(want) ? want : findTopic("algebra1-systems-of-equations") ? "algebra1-systems-of-equations" : (BANK[0] ? BANK[0].id : "custom");
+      if (err) $("bankNote").textContent = "The question bank didn't load (" + err + "). Reload to try again, or paste your own questions.";
+      fillLevels();
+    });
     function fillLevels() {
-      const t = MB_TOPICS.find((x) => x.id === topicSel.value);
+      const t = findTopic(topicSel.value), prev = levelSel.value;
       levelSel.innerHTML = "";
       if (!t) { levelSel.add(new Option("Mixed", "Mixed")); levelSel.disabled = true; }
-      else { levelSel.disabled = false; t.levels.forEach((l) => levelSel.add(new Option(l === "Mixed" ? "Mixed (all levels)" : l, l))); levelSel.value = "CP1"; }
+      else { levelSel.disabled = false; t.levels.forEach((l) => levelSel.add(new Option(l === "Mixed" ? "Mixed (all levels)" : l, l))); levelSel.value = prev && t.levels.indexOf(prev) >= 0 ? prev : "CP1"; }
       $("customBox").hidden = topicSel.value !== "custom";
+      $("answersRow").hidden = !t; $("bankNote").hidden = !t && BANK.length > 0;
+      $("skillsBox").hidden = !t;
+      $("skillList").innerHTML = t ? t.skills.map((sk) => '<label class="skill"><input type="checkbox" value="' + esc(sk.id) + '" checked> ' + esc(sk.name) + "</label>").join("") : "";
+      countSkills();
     }
-    topicSel.onchange = fillLevels; fillLevels();
+    function chosenSkills() { return [...$("skillList").querySelectorAll("input:checked")].map((i) => i.value); }
+    function countSkills() { const t = findTopic(topicSel.value); if (!t) return; const n = chosenSkills().length; $("skillsCount").textContent = n === t.skills.length ? "all " + n : n + " of " + t.skills.length; }
+    $("skillList").onchange = countSkills;
+    $("skillsAll").onclick = () => { $("skillList").querySelectorAll("input").forEach((i) => (i.checked = true)); countSkills(); };
+    $("skillsNone").onclick = () => { $("skillList").querySelectorAll("input").forEach((i) => (i.checked = false)); countSkills(); };
+    topicSel.onchange = fillLevels;
     $("customText").oninput = () => { const n = MB_parseCustom($("customText").value).length; $("customCount").textContent = n ? n + " question" + (n === 1 ? "" : "s") + " ready" : ""; };
     function syncSetup() {
       const mode = document.querySelector("input[name=mode]:checked").value;
@@ -119,12 +144,19 @@
       e.preventDefault();
       const mode = document.querySelector("input[name=mode]:checked").value;
       const settings = { mode, style: document.querySelector("input[name=style]:checked").value, teamCount: +$("teamCount").value,
-        topicId: topicSel.value, level: levelSel.value, minutes: +$("minutes").value, raceLen: +$("raceLen").value };
+        topicId: topicSel.value, level: levelSel.value, minutes: +$("minutes").value, raceLen: +$("raceLen").value,
+        answers: $("answersSel").value, skills: chosenSkills() };
       if (settings.topicId === "custom") {
         const qs = MB_parseCustom($("customText").value);
         if (qs.length < 3) { $("setupMsg").textContent = "Add at least 3 questions (one per line: question | answer)."; return; }
         S.topic = MB_customTopic(qs);
-      } else S.topic = MB_TOPICS.find((t) => t.id === settings.topicId);
+      } else {
+        S.topic = findTopic(settings.topicId);
+        if (!S.topic) { $("setupMsg").textContent = "Wait for the question bank to load, then pick a unit."; return; }
+        if (!settings.skills.length) { $("setupMsg").textContent = "Pick at least one skill."; return; }
+        if (!S.topic.generate(settings.level, settings)) { $("setupMsg").textContent = "The bank has no game questions for those skills at this level. Try another level or more skills."; return; }
+      }
+      $("setupMsg").textContent = "";
       S.settings = settings;
       if (!S.net) openRoom(); else enterLobby();
     };
@@ -236,14 +268,14 @@
           checkRaceWin();
         } else {
           p.streak = 0; p.waitUntil = now + WRONG_WAIT;
-          send(p, { t: "result", correct: false, answer: MB_answerText(p.problem), explain: p.problem.explain || "", wait: WRONG_WAIT, streak: 0, score: p.score, steals: p.steals });
+          send(p, { t: "result", correct: false, answer: p.problem.answerHtml || "", explain: p.problem.explain || "", wait: WRONG_WAIT, streak: 0, score: p.score, steals: p.steals });
           p.problem = null; nextProblem(p);
         }
         renderAll();
       } else if (m.t === "skip") {
         if (!p.problem || now < p.waitUntil || p.claim) { resend(); return; }
         p.streak = 0; p.waitUntil = now + SKIP_WAIT;
-        send(p, { t: "result", skipped: true, answer: MB_answerText(p.problem), explain: p.problem.explain || "", wait: SKIP_WAIT, streak: 0, score: p.score, steals: p.steals });
+        send(p, { t: "result", skipped: true, answer: p.problem.answerHtml || "", explain: p.problem.explain || "", wait: SKIP_WAIT, streak: 0, score: p.score, steals: p.steals });
         p.problem = null; nextProblem(p); renderAll();
       } else if (m.t === "claim") {
         doClaim(p, +m.cell);
@@ -252,19 +284,22 @@
     function sanitizeAnswer(a) {
       if (!a || typeof a !== "object") return {};
       const clip = (s) => (s === undefined || s === null ? "" : String(s).slice(0, 60));
-      return { x: clip(a.x), y: clip(a.y), value: clip(a.value), special: a.special === "none" || a.special === "infinite" ? a.special : undefined };
+      return { value: clip(a.value), index: Number.isInteger(a.index) && a.index >= 0 && a.index < 8 ? a.index : -1 };
     }
 
     let pidCounter = 1;
     function nextProblem(p) {
-      const prob = S.topic.generate(S.settings.level);
+      let prob = null;
+      for (let i = 0; i < 3 && !prob; i++) prob = S.topic.generate(S.settings.level, S.settings);
+      if (!prob) prob = S.topic.generate("Mixed", { answers: S.settings.answers });
+      if (!prob) { send(p, { t: "problem", pid: -1, html: "<p>Hang on, the next question is on its way…</p>", kind: "none" }); setTimeout(() => nextProblem(p), 1500); return; }
       prob.pid = pidCounter++;
       p.problem = prob;
       sendProblem(p);
     }
     function sendProblem(p, resend) {
       const q = p.problem;
-      send(p, { t: "problem", pid: q.pid, html: q.html, kind: q.kind, choices: q.choices || null, allowSpecial: !!q.allowSpecial,
+      send(p, { t: "problem", pid: q.pid, html: q.html, kind: q.kind, choices: q.choices || null, choicesHtml: q.choicesHtml || null, hint: q.hint || "",
         waitLeft: Math.max(0, p.waitUntil - Date.now()), resend: !!resend });
     }
 
@@ -611,14 +646,14 @@
       C.problem = m; C.phase = "play";
       $("problem").innerHTML = m.html;
       const f = $("answerForm");
-      if (m.kind === "pair") {
-        f.innerHTML = '<div class="pair"><label><i>x</i> =<input name="x" inputmode="decimal" maxlength="12" aria-label="x"></label><label><i>y</i> =<input name="y" inputmode="decimal" maxlength="12" aria-label="y"></label></div>' +
-          (m.allowSpecial ? '<div class="specials"><button type="button" class="btn ghost" data-special="none">No solution</button><button type="button" class="btn ghost" data-special="infinite">Infinitely many</button></div>' : "") +
-          '<button class="btn big submit" type="submit">Submit</button>';
+      if (m.kind === "choice-html") {
+        f.innerHTML = '<div class="choices">' + m.choicesHtml.map((c, i) => '<button type="button" class="btn choice" data-index="' + i + '"><span class="ltr">' + "ABCDEFGH"[i] + "</span><span>" + c + "</span></button>").join("") + "</div>";
       } else if (m.kind === "choice") {
         f.innerHTML = '<div class="choices">' + m.choices.map((c) => '<button type="button" class="btn choice" data-choice="' + esc(c) + '">' + esc(c) + "</button>").join("") + "</div>";
+      } else if (m.kind === "none") {
+        f.innerHTML = "";
       } else {
-        f.innerHTML = '<input class="single" name="value" maxlength="40" aria-label="Your answer" placeholder="Your answer"><button class="btn big submit" type="submit">Submit</button>';
+        f.innerHTML = '<input class="single" name="value" maxlength="60" aria-label="Your answer" placeholder="Your answer" spellcheck="false" autocapitalize="off">' + (m.hint ? '<p class="hint">' + esc(m.hint) + "</p>" : "") + '<button class="btn big submit" type="submit">Submit</button>';
       }
       if (!$("s-claim").hidden) return; // finish claiming first
       show("student", "s-play");
@@ -636,16 +671,13 @@
       e.preventDefault();
       const f = e.target;
       if (!C.problem) return;
-      if (C.problem.kind === "pair") {
-        const x = f.x.value.trim(), y = f.y.value.trim();
-        if (!x || !y) { (x ? f.y : f.x).focus(); return; }
-        submit({ x, y });
-      } else { const v = f.value.value.trim(); if (!v) return; submit({ value: v }); }
+      if (!f.value) return;
+      const v = f.value.value.trim(); if (!v) return; submit({ value: v });
     });
     $("answerForm").addEventListener("click", (e) => {
-      const b = e.target.closest("button[data-special], button[data-choice]");
+      const b = e.target.closest("button[data-index], button[data-choice]");
       if (!b) return;
-      if (b.dataset.special) submit({ special: b.dataset.special }); else submit({ value: b.dataset.choice });
+      if (b.dataset.index !== undefined) submit({ index: +b.dataset.index }); else submit({ value: b.dataset.choice });
     });
     $("skipBtn").onclick = () => { if (C.problem && C.conn && Date.now() >= C.waitUntil) { C.conn.send({ t: "skip" }); C.problem = null; } };
 
@@ -660,7 +692,7 @@
         fb.hidden = false; fbTimer = setTimeout(() => { fb.hidden = true; focusFirst(); }, m.boost || m.stealEarned ? 1100 : 650);
         C.waitUntil = Date.now() + (m.boost || m.stealEarned ? 1100 : 650);
       } else {
-        fb.innerHTML = '<div class="fb-big">' + (m.skipped ? "⏭ Skipped" : "❌ Not quite") + '</div><div class="fb-ans">Answer: <b>' + esc(m.answer) + '</b></div><div class="fb-sub">' + (m.explain || "") + '</div><div class="fb-wait"><i></i></div>';
+        fb.innerHTML = '<div class="fb-big">' + (m.skipped ? "⏭ Skipped" : "❌ Not quite") + '</div><div class="fb-ans">Answer: <b>' + (m.answer || "") + '</b></div><div class="fb-sub">' + (m.explain || "") + '</div><div class="fb-wait"><i></i></div>';
         fb.querySelector(".fb-wait i").style.animationDuration = m.wait + "ms";
         fb.hidden = false; C.waitUntil = Date.now() + m.wait;
         fbTimer = setTimeout(() => { fb.hidden = true; focusFirst(); }, m.wait);

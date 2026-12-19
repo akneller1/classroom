@@ -71,7 +71,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .single { width: min(320px, 100%); }
 .pair input:focus, .single:focus { outline: none; border-color: var(--team); }
 .specials { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; width: 100%; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; width: 100%; }
 .btn.choice { font-size: 22px; padding: 18px; background: #fff; color: var(--ink); border: 3px solid var(--line); box-shadow: 0 4px 0 var(--line); }
 .btn.choice:hover { border-color: var(--team); }
 .skip { justify-self: center; background: none; border: 0; color: var(--soft); text-decoration: underline; font-size: 14px; }
@@ -225,3 +225,26 @@ body.is-host:has(.projector:not([hidden]))::before { content: ""; position: fixe
 .menu button:hover { background: var(--wash); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- question-bank questions ---------- */
+.mb-bank-q { font-size: .85em; line-height: 1.5; text-align: left; }
+.mb-bank-ask { margin-top: 10px; font-weight: 700; }
+.mb-fig { display: flex; justify-content: center; margin: 12px 0; }
+.mb-fig svg { max-width: min(100%, 360px); height: auto; }
+.choices .mb-fig { margin: 0; } .choices .mb-fig svg { max-width: 200px; }
+.mb-work { text-align: left; margin: 10px 0; padding-left: 1.4em; } .mb-work span { color: var(--soft); }
+.btn.choice { display: flex; gap: 12px; align-items: center; text-align: left; font-size: 20px; font-weight: 400; }
+.btn.choice .ltr { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--wash); display: grid; place-content: center; font-weight: 800; font-size: 16px; color: var(--soft); }
+.hint { margin: -4px 0 0; color: var(--soft); font-size: 15px; text-align: center; max-width: 520px; }
+.mb-steps { text-align: left; margin: 6px auto 0; max-width: 640px; font-size: 18px; line-height: 1.45; }
+.fb-sub .mb-steps li { margin: 2px 0; }
+.feedback .katex { font-size: 1.05em; }
+.fine.left { text-align: left; margin: 0; }
+.fine-inline { color: var(--soft); font-weight: 400; font-size: 14px; }
+#skillsBox summary { cursor: pointer; font-weight: 700; }
+.skill-tools { margin: 8px 0; font-size: 14px; }
+.linkish { background: none; border: 0; padding: 0; color: #4f46e5; text-decoration: underline; font-size: 14px; }
+.skill-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; }
+.setup .skill { font-weight: 400; align-items: flex-start; line-height: 1.3; }
+.setup .skill input { margin-top: 3px; }
+#answersRow select { max-width: 340px; }

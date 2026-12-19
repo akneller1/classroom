@@ -1888,7 +1888,7 @@ window.LIBRARY = {
               "title": "Math Battle: Live Class Competition",
               "path": "artifacts/math-battle/index.html",
               "thumb": "thumbs/math-battle.svg",
-              "description": "Students join from their Chromebooks with a room code and get a random nickname, with no names or sign-in. Teams or individuals race rockets or capture territory by solving systems; choose CP2, CP1, Honors or Mixed, or paste your own questions for any topic.",
+              "description": "Students join from their Chromebooks with a room code and get a random nickname, with no names or sign-in. Teams or individuals race rockets or capture territory by answering question-bank problems from any Algebra 1 or Geometry unit at CP2, CP1, Honors or Mixed, or questions you paste in.",
               "type": "Game",
               "level": [
                 "CP2",
