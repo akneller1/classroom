@@ -248,3 +248,10 @@ body.is-host:has(.projector:not([hidden]))::before { content: ""; position: fixe
 .setup .skill { font-weight: 400; align-items: flex-start; line-height: 1.3; }
 .setup .skill input { margin-top: 3px; }
 #answersRow select { max-width: 340px; }
+
+/* Never split an equation or expression across lines: each math piece stays whole and the text wraps between pieces. */
+.problem .katex, .choices .katex, .feedback .katex, .claim .katex { white-space: nowrap; }
+.problem .katex-display { overflow-x: auto; overflow-y: hidden; }
+.btn.choice > span:last-child { min-width: 0; line-height: 1.6; }
+/* "⟨eq⟩ and ⟨eq⟩" answers: one equation per line, the "and" between them */
+.btn.choice .mk-prose { display: inline; }
