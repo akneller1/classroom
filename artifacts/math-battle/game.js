@@ -16,7 +16,13 @@
     { name: "Team Jungle", color: "#22c55e", emoji: "🌴" },
     { name: "Team Sunburst", color: "#f59e0b", emoji: "☀️" }
   ];
-  const WRONG_WAIT = 4000, SKIP_WAIT = 3000, CLAIM_SECONDS = 12;
+  const WRONG_WAIT = 4000, SKIP_WAIT = 3000, CLAIM_SECONDS = 12, FREEZE_MS = 6000, BOX_EVERY = 4;
+  const BOSSES = [{ name: "Gloomzilla the Unsolved", emoji: "🐲" }, { name: "The Fraction Phantom", emoji: "👻" }, { name: "Captain Remainder", emoji: "🦑" },
+    { name: "The Variable Vortex", emoji: "🌪️" }, { name: "Sir Divides-a-Lot", emoji: "👾" }, { name: "Professor Pi-Rex", emoji: "🦖" }];
+  const BOUNTY = { 1: { level: "CP2", stars: "⭐" }, 3: { level: "CP1", stars: "⭐⭐" }, 5: { level: "Honors", stars: "⭐⭐⭐" } };
+  /* Mystery boxes: what can come out of a box depends on the game. */
+  const BOX_POOL = { race: ["double", "shield", "bonus", "freeze"], bounty: ["double", "shield", "bonus", "freeze"], boss: ["double", "shield", "mega", "mega"], territory: ["shield", "steal", "freeze", "freeze"] };
+  const SCORE_ICON = { race: "⭐", territory: "⭐", boss: "💥", bounty: "💰" };
   const COLS = 10, ROWS = 6;
 
   function show(rootId, screenId) {
@@ -136,8 +142,9 @@
       soloInput.disabled = mode === "territory";
       $("soloChoice").classList.toggle("disabled", mode === "territory");
       if (mode === "territory") document.querySelector("input[name=style][value=teams]").checked = true;
+      $("styleRow").hidden = mode === "boss"; $("classNote").hidden = mode !== "boss";
       const style = document.querySelector("input[name=style]:checked").value;
-      $("teamCountRow").hidden = style !== "teams";
+      $("teamCountRow").hidden = style !== "teams" || mode === "boss";
       $("raceLenRow").hidden = mode !== "race";
     }
     document.querySelectorAll("input[name=mode], input[name=style]").forEach((el) => (el.onchange = syncSetup)); syncSetup();
@@ -147,7 +154,9 @@
       const mode = document.querySelector("input[name=mode]:checked").value;
       const settings = { mode, style: document.querySelector("input[name=style]:checked").value, teamCount: +$("teamCount").value,
         topicId: topicSel.value, level: levelSel.value, minutes: +$("minutes").value, raceLen: +$("raceLen").value,
-        answers: $("answersSel").value, skills: chosenSkills() };
+        answers: $("answersSel").value, skills: chosenSkills(), boxes: $("boxesOn").checked };
+      if (mode === "boss") settings.style = "solo"; // the whole class against the boss: no teams
+      if (mode === "bounty" && settings.topicId === "custom") { $("setupMsg").textContent = "Bounty Board needs a unit from the question bank, because bounties pick CP2, CP1 or Honors problems."; return; }
       if (settings.topicId === "custom") {
         const qs = MB_parseCustom($("customText").value);
         if (qs.length < 3) { $("setupMsg").textContent = "Add at least 3 questions (one per line: question | answer)."; return; }
@@ -246,7 +255,7 @@
     function publicTeams() { return S.settings.style === "teams" ? TEAMS.slice(0, S.settings.teamCount) : []; }
     function sendWelcome(p) {
       send(p, { t: "welcome", token: p.token, name: p.name, emoji: p.emoji, team: p.team, teams: publicTeams(), canReroll: !p.rerolled && S.phase === "lobby",
-        mode: S.settings ? S.settings.mode : "race", phase: S.phase, paused: S.paused, score: p.score, streak: p.streak, steals: p.steals });
+        mode: S.settings ? S.settings.mode : "race", phase: S.phase, paused: S.paused, score: p.score, streak: p.streak, steals: p.steals, powers: powers(p) });
     }
 
     function handle(p, m) {
@@ -256,39 +265,52 @@
       if (S.phase !== "play") return;
       const now = Date.now();
       // An answer that can't be taken right now: send the question back so the student isn't stuck.
-      const resend = () => { if (p.problem && !p.claim) sendProblem(p, true); };
+      const resend = () => { if (p.awaitingBounty) send(p, { t: "bounty-pick" }); else if (p.problem && !p.claim) sendProblem(p, true); };
       if (S.paused) { if (m.t === "answer" || m.t === "skip") resend(); return; }
       if (m.t === "answer") {
-        if (!p.problem || m.pid !== p.problem.pid || now < p.waitUntil || p.claim) { resend(); return; }
+        if (!p.problem || m.pid !== p.problem.pid || now < p.waitUntil || now < (p.frozenUntil || 0) || p.claim) { resend(); return; }
         const ans = sanitizeAnswer(m.ans);
         const ok = MB_check(p.problem, ans);
         p.tries++; S.stats.tries++;
         if (ok) {
           p.correct++; p.streak++; p.best = Math.max(p.best, p.streak); S.stats.correct++;
-          let points = 1, boost = false, stealEarned = false;
+          const mode = S.settings.mode;
+          let points = mode === "bounty" ? p.problem.bounty || 1 : 1, boost = false, stealEarned = false, doubled = false;
           if (p.streak % 3 === 0) {
-            if (S.settings.mode === "race") { points = 2; boost = true; addEvent(p.emoji + " " + p.name + " hit a 🔥" + p.streak + " streak: BOOST!"); beep([660, 880, 1100]); }
-            else { p.steals++; stealEarned = true; addEvent(p.emoji + " " + p.name + " earned a ⚔️ steal!"); beep([520, 780]); }
+            if (mode === "territory") { p.steals++; stealEarned = true; addEvent(p.emoji + " " + p.name + " earned a ⚔️ steal!"); beep([520, 780]); }
+            else { points += 1; boost = true; addEvent(p.emoji + " " + p.name + (mode === "boss" ? " landed a 🔥 critical hit!" : " hit a 🔥" + p.streak + " streak: BOOST!")); beep([660, 880, 1100]); }
           } else beep([700]);
+          if (p.double > 0 && mode !== "territory") { points *= 2; p.double--; doubled = true; }
           p.score += points;
-          const claim = S.settings.mode === "territory" ? prepareClaim(p) : null;
-          send(p, { t: "result", correct: true, points, boost, stealEarned, streak: p.streak, score: p.score, steals: p.steals });
+          if (mode === "bounty") S.bountyTally[p.problem.bounty || 1]++;
+          if (mode === "boss") hitBoss(p, points);
+          const box = S.settings.boxes && p.correct % BOX_EVERY === 0 ? openBox(p) : null;
+          const claim = mode === "territory" ? prepareClaim(p) : null;
+          send(p, { t: "result", correct: true, points, boost, stealEarned, doubled, box, mode, streak: p.streak, score: p.score, steals: p.steals, powers: powers(p) });
           p.problem = null;
+          if (S.phase !== "play") { renderAll(); return; }
           if (claim) sendClaim(p); else nextProblem(p);
           checkRaceWin();
         } else {
-          p.streak = 0; p.waitUntil = now + WRONG_WAIT;
-          send(p, { t: "result", correct: false, answer: p.problem.answerHtml || "", explain: p.problem.explain || "", wait: WRONG_WAIT, streak: 0, score: p.score, steals: p.steals });
+          const shielded = !!p.shield;
+          if (shielded) { p.shield = false; addEvent(p.emoji + " " + p.name + "'s 🛡️ shield saved their streak"); } else p.streak = 0;
+          p.waitUntil = now + WRONG_WAIT;
+          if (S.settings.mode === "boss") healBoss();
+          send(p, { t: "result", correct: false, shielded, answer: p.problem.answerHtml || "", explain: p.problem.explain || "", wait: WRONG_WAIT, streak: p.streak, score: p.score, steals: p.steals, powers: powers(p) });
           p.problem = null; nextProblem(p);
         }
         renderAll();
       } else if (m.t === "skip") {
         if (!p.problem || now < p.waitUntil || p.claim) { resend(); return; }
         p.streak = 0; p.waitUntil = now + SKIP_WAIT;
-        send(p, { t: "result", skipped: true, answer: p.problem.answerHtml || "", explain: p.problem.explain || "", wait: SKIP_WAIT, streak: 0, score: p.score, steals: p.steals });
+        send(p, { t: "result", skipped: true, answer: p.problem.answerHtml || "", explain: p.problem.explain || "", wait: SKIP_WAIT, streak: 0, score: p.score, steals: p.steals, powers: powers(p) });
         p.problem = null; nextProblem(p); renderAll();
       } else if (m.t === "claim") {
         doClaim(p, +m.cell);
+      } else if (m.t === "bounty") {
+        if (!p.awaitingBounty || !BOUNTY[m.tier]) return;
+        p.awaitingBounty = false;
+        makeProblem(p, BOUNTY[m.tier].level, +m.tier);
       }
     }
     function sanitizeAnswer(a) {
@@ -299,18 +321,73 @@
 
     let pidCounter = 1;
     function nextProblem(p) {
+      if (S.settings.mode === "bounty") { p.problem = null; p.awaitingBounty = true; send(p, { t: "bounty-pick" }); return; }
+      makeProblem(p, S.settings.level, 0);
+    }
+    function makeProblem(p, level, bounty) {
       let prob = null;
-      for (let i = 0; i < 3 && !prob; i++) prob = S.topic.generate(S.settings.level, S.settings);
+      for (let i = 0; i < 3 && !prob; i++) prob = S.topic.generate(level, S.settings);
       if (!prob) prob = S.topic.generate("Mixed", { answers: S.settings.answers });
-      if (!prob) { send(p, { t: "problem", pid: -1, html: "<p>Hang on, the next question is on its way…</p>", kind: "none" }); setTimeout(() => nextProblem(p), 1500); return; }
+      if (!prob) { send(p, { t: "problem", pid: -1, html: "<p>Hang on, the next question is on its way…</p>", kind: "none" }); setTimeout(() => makeProblem(p, level, bounty), 1500); return; }
       prob.pid = pidCounter++;
+      if (bounty) prob.bounty = bounty;
       p.problem = prob;
       sendProblem(p);
     }
     function sendProblem(p, resend) {
       const q = p.problem;
-      send(p, { t: "problem", pid: q.pid, html: q.html, kind: q.kind, choices: q.choices || null, choicesHtml: q.choicesHtml || null, hint: q.hint || "",
+      send(p, { t: "problem", pid: q.pid, html: q.html, kind: q.kind, choices: q.choices || null, choicesHtml: q.choicesHtml || null, hint: q.hint || "", bounty: q.bounty || 0,
         waitLeft: Math.max(0, p.waitUntil - Date.now()), resend: !!resend });
+    }
+
+    /* ---- boss battle ---- */
+    function setupBoss() {
+      const b = BOSSES[Math.floor(Math.random() * BOSSES.length)];
+      // About 1.6 hits per player per minute of play: a class that keeps answering wins near the end.
+      const max = Math.max(15, Math.round(S.players.size * S.settings.minutes * 1.6));
+      S.boss = { name: b.name, emoji: b.emoji, max, hp: max, hits: [], angry: 0 };
+    }
+    function hitBoss(p, dmg) {
+      const B = S.boss; if (!B || B.hp <= 0) return;
+      B.hp = Math.max(0, B.hp - dmg);
+      B.hits.push({ dmg, who: p.emoji, at: Date.now() });
+      if (B.angry < 1 && B.hp <= B.max / 2) { B.angry = 1; addEvent("😡 " + B.name + " is getting angry. Halfway there!"); }
+      if (B.angry < 2 && B.hp <= B.max / 4) { B.angry = 2; addEvent("😱 " + B.name + " is almost beaten!"); }
+      if (B.hp <= 0) { B.defeated = true; addEvent("🏆 The class defeated " + B.name + "!"); setTimeout(endGame, 900); }
+    }
+    function healBoss() { const B = S.boss; if (!B || B.hp <= 0 || B.hp >= B.max) return; B.hp++; B.hits.push({ heal: 1, at: Date.now() }); }
+
+    /* ---- mystery boxes ---- */
+    function powers(p) { return { double: p.double || 0, shield: !!p.shield }; }
+    function pickRival(p) {
+      const now = Date.now();
+      const rivals = [...S.players.values()].filter((q) => q !== p && q.connected && (S.settings.style !== "teams" || q.team !== p.team) && now >= (q.frozenUntil || 0));
+      if (!rivals.length) return null;
+      rivals.sort((a, b) => b.score - a.score);
+      const top = rivals.slice(0, Math.max(1, Math.ceil(rivals.length / 2))); // a freeze goes to someone near the top
+      return top[Math.floor(Math.random() * top.length)];
+    }
+    function openBox(p) {
+      const mode = S.settings.mode, pool = BOX_POOL[mode];
+      let kind = pool[Math.floor(Math.random() * pool.length)], box;
+      if (kind === "freeze") {
+        const target = pickRival(p);
+        if (!target) kind = mode === "territory" ? "steal" : "bonus";
+        else {
+          target.frozenUntil = Date.now() + FREEZE_MS;
+          send(target, { t: "frozen", ms: FREEZE_MS, by: p.emoji + " " + p.name });
+          box = { icon: "🧊", name: "Freeze ray", desc: "You froze " + target.emoji + " " + target.name + " for 6 seconds!" };
+          addEvent("🎁 " + p.emoji + " " + p.name + " froze " + target.emoji + " " + target.name + " 🧊");
+        }
+      }
+      if (kind === "double") { p.double = 3; box = { icon: "✨", name: "Double points", desc: "Your next 3 right answers count double." }; }
+      if (kind === "shield") { p.shield = true; box = { icon: "🛡️", name: "Streak shield", desc: "Your next wrong answer won't break your streak." }; }
+      if (kind === "bonus") { const n = mode === "bounty" ? 3 : 2; p.score += n; box = { icon: "💰", name: "Bonus", desc: "+" + n + " points right now!" }; }
+      if (kind === "mega") { p.score += 5; hitBoss(p, 5); box = { icon: "💥", name: "Mega hit", desc: "+5 damage to the boss!" }; }
+      if (kind === "steal") { p.steals++; box = { icon: "⚔️", name: "Extra steal", desc: "You can take a square from another team." }; }
+      if (kind !== "freeze") addEvent("🎁 " + p.emoji + " " + p.name + " opened a mystery box: " + box.icon + " " + box.name);
+      beep([880, 1320, 1760], 0.07);
+      return box;
     }
 
     /* ---- territory ---- */
@@ -386,8 +463,11 @@
     function startGame(again) {
       if (!S.players.size) return;
       S.phase = "play"; S.paused = false; S.events = []; S.stats = { tries: 0, correct: 0 };
-      S.players.forEach((p) => { p.score = 0; p.correct = 0; p.tries = 0; p.streak = 0; p.best = 0; p.steals = 0; p.claim = null; p.waitUntil = 0; p.problem = null; });
+      S.players.forEach((p) => { p.score = 0; p.correct = 0; p.tries = 0; p.streak = 0; p.best = 0; p.steals = 0; p.claim = null; p.waitUntil = 0; p.problem = null;
+        p.double = 0; p.shield = false; p.frozenUntil = 0; p.awaitingBounty = false; });
+      S.bountyTally = { 1: 0, 3: 0, 5: 0 }; S.boss = null;
       if (S.settings.mode === "territory") setupGrid();
+      if (S.settings.mode === "boss") setupBoss();
       S.endsAt = Date.now() + S.settings.minutes * 60000;
       $("arena").className = "arena " + S.settings.mode + " " + S.settings.style;
       $("arena").innerHTML = "";
@@ -395,7 +475,7 @@
       $("pauseBtn").textContent = "⏸ Pause";
       broadcast({ t: "phase", phase: "play", mode: S.settings.mode });
       S.players.forEach((p) => { sendWelcome(p); nextProblem(p); });
-      addEvent(again ? "New round. Go!" : "The battle begins. Go!");
+      addEvent(S.settings.mode === "boss" ? S.boss.emoji + " " + S.boss.name + " appears! Everyone attack!" : again ? "New round. Go!" : "The battle begins. Go!");
       beep([523, 659, 784, 1047], 0.12);
       renderAll();
     }
@@ -416,7 +496,8 @@
       return out.sort((a, b) => b.value - a.value);
     }
     function endMessage(p) {
-      const msg = { t: "end", score: p.score, correct: p.correct, tries: p.tries, best: p.best };
+      const msg = { t: "end", mode: S.settings.mode, score: p.score, correct: p.correct, tries: p.tries, best: p.best };
+      if (S.settings.mode === "boss") { msg.boss = { name: S.boss.name, emoji: S.boss.emoji, won: S.boss.hp <= 0, left: Math.round((S.boss.hp / S.boss.max) * 100) }; return msg; }
       if (S.settings.style === "teams") {
         const tr = teamResults();
         msg.teamPlace = tr.findIndex((r) => r.i === p.team) + 1; msg.teamName = TEAMS[p.team] ? TEAMS[p.team].name : "";
@@ -494,7 +575,7 @@
     }
     function renderPlay() {
       const arena = $("arena");
-      if (S.settings.mode === "race") renderRace(arena); else renderTerritory(arena);
+      ({ race: renderRace, territory: renderTerritory, boss: renderBoss, bounty: renderBounty })[S.settings.mode](arena);
     }
     function renderRace(arena) {
       const finish = S.settings.raceLen;
@@ -523,6 +604,41 @@
       });
       existing.forEach((el) => el.remove());
     }
+    function renderBoss(arena) {
+      const B = S.boss;
+      if (!arena.querySelector(".boss")) arena.innerHTML = '<div class="boss"><div class="boss-name"></div><div class="boss-stage"><div class="boss-sprite"></div><div class="boss-pops"></div></div>' +
+        '<div class="hp"><i></i><b></b></div><div class="hitters"><h3>Top hitters</h3><ol></ol></div></div>';
+      const pct = (B.hp / B.max) * 100, sprite = arena.querySelector(".boss-sprite");
+      arena.querySelector(".boss-name").textContent = B.name;
+      sprite.textContent = B.emoji;
+      sprite.classList.toggle("angry", B.angry >= 1); sprite.classList.toggle("defeated", B.hp <= 0);
+      arena.querySelector(".hp i").style.width = pct + "%";
+      arena.querySelector(".hp").classList.toggle("low", pct <= 25);
+      arena.querySelector(".hp b").textContent = B.hp + " / " + B.max + " HP";
+      const pops = arena.querySelector(".boss-pops");
+      B.hits.splice(0).forEach((h) => {
+        const el = document.createElement("span");
+        el.className = "pop-num" + (h.heal ? " heal" : "");
+        el.textContent = h.heal ? "+1 ❤️" : h.who + " −" + h.dmg;
+        el.style.left = 15 + Math.random() * 70 + "%";
+        pops.appendChild(el); setTimeout(() => el.remove(), 1400);
+        if (!h.heal) { sprite.classList.remove("hit"); void sprite.offsetWidth; sprite.classList.add("hit"); }
+      });
+      arena.querySelector(".hitters ol").innerHTML = ranking().filter((p) => p.score > 0).slice(0, 5).map((p) => "<li>" + p.emoji + " " + esc(p.name) + " <b>" + p.score + "</b></li>").join("");
+    }
+    function renderBounty(arena) {
+      let rows;
+      if (S.settings.style === "teams") {
+        const prog = progress(), sizes = teamSizes(), tot = new Array(sizes.length).fill(0);
+        S.players.forEach((p) => { if (p.team >= 0) tot[p.team] += p.score; });
+        rows = publicTeams().map((t, i) => ({ label: t.emoji + " " + t.name, value: prog[i].value, shown: prog[i].value.toFixed(1), sub: tot[i] + " points · " + sizes[i] + " players (average per player)", color: t.color }));
+      } else rows = ranking().slice(0, 12).map((p) => ({ label: p.emoji + " " + p.name, value: p.score, shown: p.score, sub: p.streak >= 3 ? "🔥" + p.streak : "", color: "hsl(" + ((p.id * 67) % 360) + " 75% 55%)" }));
+      rows.sort((a, b) => b.value - a.value);
+      const top = Math.max(1, ...rows.map((r) => r.value)), T = S.bountyTally;
+      arena.innerHTML = '<div class="bounty-board"><div class="tally"><span>⭐ ×' + T[1] + '</span><span>⭐⭐ ×' + T[3] + '</span><span>⭐⭐⭐ ×' + T[5] + "</span></div>" +
+        rows.map((r, i) => '<div class="brow" style="--c:' + r.color + '"><span class="rank">' + (i + 1) + '</span><span class="bl"><b>' + esc(r.label) + "</b><small>" + esc(r.sub) + '</small></span><span class="bbar"><i style="width:' + (r.value / top) * 100 + '%"></i></span><b class="bv">💰 ' + r.shown + "</b></div>").join("") +
+        (S.settings.style !== "teams" && S.players.size > 12 ? '<p class="fine">Top 12 of ' + S.players.size + " players</p>" : "") + "</div>";
+    }
     function renderTerritory(arena) {
       if (!arena.querySelector(".grid")) arena.innerHTML = '<div class="terr"><div class="grid host-grid"></div><div class="scoreboard"></div></div>';
       drawGrid(arena.querySelector(".grid"), S.grid, S.bases, {});
@@ -534,19 +650,26 @@
     }
     function renderEnd() {
       const tr = S.settings.style === "teams" ? teamResults() : null;
-      const pod = $("podium");
-      if (tr) {
+      const pod = $("podium"), unit = S.settings.mode === "boss" ? " damage" : S.settings.mode === "bounty" ? " pts" : "";
+      if (S.settings.mode === "boss") {
+        const B = S.boss, won = B.hp <= 0, r = ranking();
+        $("winner").innerHTML = won ? "🏆 The class defeated " + esc(B.name) + "!" : B.emoji + " " + esc(B.name) + " got away with " + B.hp + " HP left!";
+        $("winner").style.color = won ? "#4ade80" : "#fca5a5";
+        const order = [1, 0, 2].filter((i) => r[i] && r[i].score > 0);
+        pod.innerHTML = order.map((i) => '<div class="pod" style="--team:' + ["#facc15", "#cbd5e1", "#d97706"][i] + ";--h:" + [100, 72, 52][i] + '%"><div class="pod-name">' + r[i].emoji + " " + esc(r[i].name) + '</div><div class="pod-bar"><b>💥 ' + r[i].score + "</b></div></div>").join("");
+        if (won) confetti(["#4ade80", "#facc15", "#38bdf8", "#f472b6"]);
+      } else if (tr) {
         const tie = tr.length > 1 && tr[0].value === tr[1].value;
         $("winner").innerHTML = tie ? "It's a tie!" : tr[0].team.emoji + " " + tr[0].team.name + " wins!";
         $("winner").style.color = tie ? "" : tr[0].team.color;
         pod.innerHTML = tr.map((r, k) => '<div class="pod" style="--team:' + r.team.color + ";--h:" + (k === 0 ? 100 : k === 1 ? 72 : k === 2 ? 52 : 40) + '%"><div class="pod-name">' + r.team.emoji + " " + r.team.name + '</div><div class="pod-bar"><b>' +
-          (S.settings.mode === "territory" ? r.value + " squares" : "avg " + r.value.toFixed(1)) + "</b></div></div>").join("");
+          (S.settings.mode === "territory" ? r.value + " squares" : "avg " + r.value.toFixed(1) + unit) + "</b></div></div>").join("");
         confetti(tie ? TEAMS.map((t) => t.color) : [tr[0].team.color, "#ffffff", "#fde047"]);
       } else {
         const r = ranking();
         $("winner").innerHTML = r[0] ? r[0].emoji + " " + esc(r[0].name) + " wins!" : "Game over"; $("winner").style.color = "";
         const order = [1, 0, 2].filter((i) => r[i]);
-        pod.innerHTML = order.map((i) => '<div class="pod place' + (i + 1) + '" style="--team:' + ["#facc15", "#cbd5e1", "#d97706"][i] + ";--h:" + [100, 72, 52][i] + '%"><div class="pod-name">' + r[i].emoji + " " + esc(r[i].name) + '</div><div class="pod-bar"><b>' + ["🥇", "🥈", "🥉"][i] + " " + r[i].score + "</b></div></div>").join("");
+        pod.innerHTML = order.map((i) => '<div class="pod place' + (i + 1) + '" style="--team:' + ["#facc15", "#cbd5e1", "#d97706"][i] + ";--h:" + [100, 72, 52][i] + '%"><div class="pod-name">' + r[i].emoji + " " + esc(r[i].name) + '</div><div class="pod-bar"><b>' + ["🥇", "🥈", "🥉"][i] + " " + r[i].score + unit + "</b></div></div>").join("");
         confetti(["#facc15", "#38bdf8", "#f472b6", "#4ade80"]);
       }
       const acc = S.stats.tries ? Math.round((S.stats.correct / S.stats.tries) * 100) : 0;
@@ -627,6 +750,8 @@
         case "problem": showProblem(m); break;
         case "result": showResult(m); break;
         case "claim": showClaim(m); break;
+        case "bounty-pick": showBountyPick(); break;
+        case "frozen": showFrozen(m); break;
         case "claimed": C.claim = null; clearInterval(claimTick); if (C.me) { C.me.steals = m.steals; paintStats(); } show("student", "s-play"); break;
         case "paused": $("pausedOverlay").hidden = !m.paused; if (!m.paused && C.claim) C.claim.until = Date.now() + CLAIM_SECONDS * 1000; break;
         case "end": showEnd(m); break;
@@ -644,12 +769,18 @@
       pill.hidden = !t; if (t) { pill.textContent = t.emoji + " " + t.name; pill.style.background = t.color; }
       document.documentElement.style.setProperty("--team", t ? t.color : "#6366f1");
       $("meStealsWrap").hidden = C.mode !== "territory";
+      $("meScoreIcon").textContent = SCORE_ICON[C.mode] || "⭐";
+      $("meScoreWrap").title = { boss: "Damage dealt", bounty: "Points" }[C.mode] || "Correct answers";
       paintStats();
     }
     function paintStats() {
       if (!C.me) return;
       $("meScore").textContent = C.me.score || 0; $("meStreak").textContent = C.me.streak || 0; $("meSteals").textContent = C.me.steals || 0;
       $("meStreakWrap").classList.toggle("hot", (C.me.streak || 0) >= 2);
+      const pw = C.me.powers || {}, bits = [];
+      if (pw.double) bits.push("✨×2 (" + pw.double + ")");
+      if (pw.shield) bits.push("🛡️");
+      $("mePowers").hidden = !bits.length; $("mePowers").textContent = bits.join(" ");
     }
     $("rerollBtn").onclick = () => { if (C.conn) C.conn.send({ t: "reroll" }); $("rerollBtn").hidden = true; };
 
@@ -667,6 +798,7 @@
       } else {
         f.innerHTML = '<input class="single" name="value" maxlength="60" aria-label="Your answer" placeholder="Your answer" spellcheck="false" autocapitalize="off">' + (m.hint ? '<p class="hint">' + esc(m.hint) + "</p>" : "") + '<button class="btn big submit" type="submit">Submit</button>';
       }
+      if (m.bounty) $("problem").insertAdjacentHTML("afterbegin", '<div class="bounty-tag">' + { 1: "⭐ 1-point bounty", 3: "⭐⭐ 3-point bounty", 5: "⭐⭐⭐ 5-point bounty" }[m.bounty] + "</div>");
       if (!$("s-claim").hidden) return; // finish claiming first
       show("student", "s-play");
       const wait = m.waitLeft || 0;
@@ -695,20 +827,55 @@
 
     let fbTimer = 0;
     function showResult(m) {
-      if (C.me) { C.me.score = m.score; C.me.streak = m.streak; C.me.steals = m.steals; paintStats(); }
+      if (C.me) { C.me.score = m.score; C.me.streak = m.streak; C.me.steals = m.steals; if (m.powers) C.me.powers = m.powers; paintStats(); }
       const fb = $("feedback");
       clearTimeout(fbTimer);
       fb.className = "feedback " + (m.correct ? "good" : "bad");
       if (m.correct) {
-        fb.innerHTML = '<div class="fb-big">' + (m.boost ? "🚀 BOOST! +2" : m.stealEarned ? "⚔️ Steal earned!" : "✅ Correct! +1") + "</div>" + (m.streak >= 2 ? '<div class="fb-sub">🔥 ' + m.streak + " in a row</div>" : "");
-        fb.hidden = false; fbTimer = setTimeout(() => { fb.hidden = true; focusFirst(); }, m.boost || m.stealEarned ? 1100 : 650);
-        C.waitUntil = Date.now() + (m.boost || m.stealEarned ? 1100 : 650);
+        const head = m.mode === "boss" ? (m.boost ? "🔥 Critical hit! −" : "💥 Hit! −") + m.points + " HP"
+          : m.mode === "bounty" ? "✅ +" + m.points + " 💰" + (m.boost ? " 🔥" : "")
+          : m.boost ? "🚀 BOOST! +" + m.points : m.stealEarned ? "⚔️ Steal earned!" : "✅ Correct! +" + m.points;
+        fb.innerHTML = '<div class="fb-big">' + head + "</div>" + (m.doubled ? '<div class="fb-sub">✨ Double points!</div>' : "") +
+          (m.streak >= 2 ? '<div class="fb-sub">🔥 ' + m.streak + " in a row</div>" : "") +
+          (m.box ? '<div class="fb-box"><div class="fb-box-icon">🎁</div><div><b>Mystery box: ' + m.box.icon + " " + esc(m.box.name) + "</b><br>" + esc(m.box.desc) + "</div></div>" : "");
+        const ms = m.box ? 2200 : m.boost || m.stealEarned ? 1100 : 650;
+        fb.hidden = false; fbTimer = setTimeout(() => { fb.hidden = true; focusFirst(); }, ms);
+        C.waitUntil = Date.now() + ms;
       } else {
-        fb.innerHTML = '<div class="fb-big">' + (m.skipped ? "⏭ Skipped" : "❌ Not quite") + '</div><div class="fb-ans">Answer: <b>' + (m.answer || "") + '</b></div><div class="fb-sub">' + (m.explain || "") + '</div><div class="fb-wait"><i></i></div>';
+        fb.innerHTML = '<div class="fb-big">' + (m.skipped ? "⏭ Skipped" : "❌ Not quite") + "</div>" + (m.shielded ? '<div class="fb-sub">🛡️ Your shield saved your streak!</div>' : "") + '<div class="fb-ans">Answer: <b>' + (m.answer || "") + '</b></div><div class="fb-sub">' + (m.explain || "") + '</div><div class="fb-wait"><i></i></div>';
         fb.querySelector(".fb-wait i").style.animationDuration = m.wait + "ms";
         fb.hidden = false; C.waitUntil = Date.now() + m.wait;
         fbTimer = setTimeout(() => { fb.hidden = true; focusFirst(); }, m.wait);
       }
+    }
+
+    /* ---- bounty board ---- */
+    function showBountyPick() {
+      C.problem = null; C.phase = "play";
+      show("student", "s-bounty");
+      $("s-bounty").querySelectorAll("button").forEach((b) => (b.disabled = false));
+    }
+    $("s-bounty").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-tier]"); if (!b || !C.conn || Date.now() < C.waitUntil || Date.now() < C.frozenUntil) return;
+      $("s-bounty").querySelectorAll("button").forEach((x) => (x.disabled = true));
+      C.conn.send({ t: "bounty", tier: +b.dataset.tier });
+    });
+
+    /* ---- freeze ray ---- */
+    C.frozenUntil = 0;
+    let frozenTick = 0;
+    function showFrozen(m) {
+      C.frozenUntil = Date.now() + m.ms;
+      C.waitUntil = Math.max(C.waitUntil, C.frozenUntil);
+      $("frozenBy").textContent = "by " + m.by;
+      $("frozenOverlay").hidden = false;
+      clearInterval(frozenTick);
+      const tick = () => {
+        const left = C.frozenUntil - Date.now();
+        if (left <= 0) { clearInterval(frozenTick); $("frozenOverlay").hidden = true; focusFirst(); return; }
+        $("frozenLeft").textContent = Math.ceil(left / 1000) + "…";
+      };
+      tick(); frozenTick = setInterval(tick, 200);
     }
 
     /* ---- territory claim ---- */
@@ -735,6 +902,15 @@
     function showEnd(m) {
       C.phase = "end"; C.problem = null; clearInterval(claimTick); $("feedback").hidden = true;
       let title, emoji;
+      $("frozenOverlay").hidden = true; clearInterval(frozenTick);
+      if (m.boss) {
+        title = m.boss.won ? "Your class defeated " + m.boss.name + "!" : m.boss.name + " got away this time!";
+        emoji = m.boss.won ? "🏆" : m.boss.emoji;
+        $("endEmoji").textContent = emoji; $("endTitle").textContent = title;
+        $("endLine").textContent = "You dealt " + m.score + " damage and solved " + m.correct + " of " + m.tries + " problems" + (m.best >= 2 ? " · best streak 🔥" + m.best : "") + ".";
+        show("student", "s-end"); if (m.boss.won) confetti(["#4ade80", "#facc15", "#38bdf8", "#f472b6"]);
+        return;
+      }
       if (m.teamPlace) {
         title = m.tie && m.teamPlace <= 2 ? "It's a tie!" : m.teamPlace === 1 ? m.teamName + " wins!" : m.teamName + " finished #" + m.teamPlace;
         emoji = m.teamPlace === 1 ? "🏆" : "🎉";

@@ -41,9 +41,10 @@
   <section class="screen play" id="s-play" hidden>
     <header class="play-bar" id="playBar">
       <span class="me"><span id="meEmoji">🦦</span> <b id="meName">Turbo Otter</b></span>
-      <span class="stat" title="Correct answers">⭐ <b id="meScore">0</b></span>
+      <span class="stat" id="meScoreWrap" title="Points"><span id="meScoreIcon">⭐</span> <b id="meScore">0</b></span>
       <span class="stat streak" id="meStreakWrap" title="Streak">🔥 <b id="meStreak">0</b></span>
       <span class="stat steal" id="meStealsWrap" hidden title="Steals">⚔️ <b id="meSteals">0</b></span>
+      <span class="stat power" id="mePowers" hidden></span>
     </header>
     <div class="problem-card" id="problemCard">
       <div class="problem" id="problem" aria-live="polite"></div>
@@ -51,6 +52,16 @@
       <button class="skip" id="skipBtn" type="button">Skip this one</button>
     </div>
     <div class="feedback" id="feedback" hidden></div>
+  </section>
+
+  <section class="screen bounty" id="s-bounty" hidden>
+    <h2>Pick your bounty</h2>
+    <p class="claim-help">Harder problems are worth more. A wrong answer costs nothing but time.</p>
+    <div class="bounty-cards">
+      <button class="bounty-card" type="button" data-tier="1"><span class="stars">⭐</span><b>1 point</b><small>Warm-up (CP2)</small></button>
+      <button class="bounty-card" type="button" data-tier="3"><span class="stars">⭐⭐</span><b>3 points</b><small>Standard (CP1)</small></button>
+      <button class="bounty-card" type="button" data-tier="5"><span class="stars">⭐⭐⭐</span><b>5 points</b><small>Challenge (Honors)</small></button>
+    </div>
   </section>
 
   <section class="screen claim" id="s-claim" hidden>
@@ -67,6 +78,7 @@
     <p class="fine">Wait here for the next round.</p>
   </section>
 
+  <div class="overlay frozen" id="frozenOverlay" hidden><div>🧊<br>Frozen!<br><small id="frozenBy"></small><br><b id="frozenLeft"></b></div></div>
   <div class="overlay" id="pausedOverlay" hidden><div>⏸️<br>Paused<br><small>Eyes up front!</small></div></div>
 </main>
 
@@ -80,11 +92,15 @@
         <div class="mode-pick">
           <label class="mode"><input type="radio" name="mode" value="race" checked><span><b>🚀 Rocket Race</b><small>Every right answer moves your rocket. Streaks give a boost. First to the finish wins.</small></span></label>
           <label class="mode"><input type="radio" name="mode" value="territory"><span><b>🗺️ Territory Capture</b><small>Teams claim squares on a map. A 3-answer streak earns a steal. Most land wins.</small></span></label>
+          <label class="mode"><input type="radio" name="mode" value="boss"><span><b>🐲 Boss Battle</b><small>The whole class teams up against one monster. Right answers hit it, wrong answers let it heal. Beat it before time runs out.</small></span></label>
+          <label class="mode"><input type="radio" name="mode" value="bounty"><span><b>💰 Bounty Board</b><small>Before each problem, students pick a bounty: 1 point (CP2), 3 points (CP1) or 5 points (Honors). Most points wins.</small></span></label>
         </div>
+        <label class="box-toggle"><input type="checkbox" id="boxesOn" checked> <span>🎁 <b>Mystery boxes</b>: every 4th right answer opens a box with a power-up (double points, a streak shield, bonus points, a freeze ray and more).</span></label>
       </fieldset>
       <fieldset>
         <legend>Players</legend>
-        <div class="row">
+        <p class="fine left" id="classNote" hidden>🤝 Boss Battle is the whole class against the boss, so there are no teams.</p>
+        <div class="row" id="styleRow">
           <label class="chip-radio"><input type="radio" name="style" value="teams" checked><span>Teams</span></label>
           <label class="chip-radio" id="soloChoice"><input type="radio" name="style" value="solo"><span>Solo (everyone for themselves)</span></label>
         </div>

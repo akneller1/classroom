@@ -257,3 +257,67 @@ body.is-host:has(.projector:not([hidden]))::before { content: ""; position: fixe
 .btn.choice .mk-prose { display: inline; }
 .share-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; color: #cbd5e1; font-size: 16px; }
 .share-row b { color: #fff; }
+
+/* ---------- new modes ---------- */
+.mode-pick { grid-template-columns: 1fr 1fr; }
+.box-toggle { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; background: #fef9c3; border-radius: 12px; padding: 10px 12px; line-height: 1.4; }
+.box-toggle input { margin-top: 4px; }
+.stat.power { background: #fff !important; color: #7c3aed; font-weight: 700; }
+.bounty-tag { display: inline-block; background: #fef3c7; color: #92400e; font-weight: 800; font-size: 15px; border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
+.bounty h2 { font-family: var(--display); font-size: 44px; margin: 0; color: var(--team); }
+.bounty-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: min(760px, 100%); }
+@media (max-width: 560px) { .bounty-cards { grid-template-columns: 1fr; } }
+.bounty-card { background: #fff; border: 3px solid var(--line); border-radius: 20px; padding: 22px 12px; display: grid; gap: 6px; justify-items: center; box-shadow: 0 6px 0 var(--line); transition: transform .08s; }
+.bounty-card:hover { border-color: var(--team); transform: translateY(-3px); }
+.bounty-card:disabled { opacity: .5; transform: none; }
+.bounty-card .stars { font-size: 30px; } .bounty-card b { font-family: var(--display); font-size: 28px; } .bounty-card small { color: var(--soft); font-size: 15px; }
+.bounty-card[data-tier="5"] { background: linear-gradient(180deg, #fff, #fef3c7); }
+.fb-box { display: flex; gap: 14px; align-items: center; justify-content: center; text-align: left; margin-top: 10px; background: rgba(255,255,255,.95); color: var(--ink); border-radius: 18px; padding: 14px 20px; font-size: 20px; animation: bounce .5s cubic-bezier(.3,1.6,.5,1); }
+.feedback.bad .fb-box { background: #fef9c3; }
+.fb-box-icon { font-size: 48px; animation: hover 1s ease-in-out infinite; }
+.overlay.frozen { background: rgba(14,116,144,.9); }
+.overlay.frozen b { font-size: 48px; }
+
+/* boss */
+.arena.boss { justify-content: center; }
+.boss { width: 100%; display: grid; justify-items: center; gap: 12px; grid-template-columns: 1fr minmax(220px, 280px); grid-template-areas: "name hitters" "stage hitters" "hp hitters"; align-items: center; }
+.boss-name { grid-area: name; font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4vw, 48px); color: #fca5a5; text-align: center; }
+.boss-stage { grid-area: stage; position: relative; width: 100%; display: grid; place-items: center; min-height: 260px; }
+.boss-sprite { font-size: clamp(140px, 22vh, 240px); line-height: 1; animation: bob 2.2s ease-in-out infinite; filter: drop-shadow(0 0 30px rgba(248,113,113,.45)); }
+.boss-sprite.angry { animation: bob 1s ease-in-out infinite; filter: drop-shadow(0 0 40px rgba(239,68,68,.8)) saturate(1.4); }
+.boss-sprite.hit { animation: shake .35s ease-in-out; }
+.boss-sprite.defeated { transform: rotate(90deg) scale(.7); opacity: .4; animation: none; transition: transform .6s, opacity .6s; }
+@keyframes bob { 50% { transform: translateY(-14px) scale(1.03); } }
+@keyframes shake { 20% { transform: translateX(-18px) rotate(-6deg); filter: brightness(2.2); } 40% { transform: translateX(16px) rotate(5deg); } 60% { transform: translateX(-10px); } 80% { transform: translateX(6px); } }
+.boss-pops { position: absolute; inset: 0; pointer-events: none; }
+.pop-num { position: absolute; top: 40%; font-family: var(--display); font-weight: 800; font-size: 34px; color: #fde047; text-shadow: 0 3px 0 #7c2d12; animation: floatup 1.4s ease-out forwards; white-space: nowrap; }
+.pop-num.heal { color: #86efac; text-shadow: 0 3px 0 #14532d; font-size: 26px; }
+@keyframes floatup { to { transform: translateY(-140px); opacity: 0; } }
+.hp { grid-area: hp; width: min(900px, 100%); height: 44px; background: rgba(255,255,255,.1); border: 3px solid rgba(255,255,255,.35); border-radius: 999px; position: relative; overflow: hidden; }
+.hp i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #ef4444, #f97316); transition: width .5s cubic-bezier(.3,1.3,.5,1); }
+.hp.low i { background: linear-gradient(90deg, #dc2626, #b91c1c); animation: pulse .6s ease-in-out infinite; }
+.hp b { position: absolute; inset: 0; display: grid; place-content: center; font-family: var(--display); font-size: 22px; text-shadow: 0 2px 0 rgba(0,0,0,.5); }
+.hitters { grid-area: hitters; align-self: start; background: rgba(255,255,255,.06); border-radius: 18px; padding: 14px 18px; width: 100%; }
+.hitters h3 { margin: 0 0 8px; font-family: var(--display); color: #fde047; }
+.hitters ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; font-size: 18px; }
+.hitters li b { float: right; color: #fde047; }
+@media (max-width: 900px) { .boss { grid-template-columns: 1fr; grid-template-areas: "name" "stage" "hp" "hitters"; } }
+
+/* bounty board (projector) */
+.bounty-board { width: 100%; display: grid; gap: 10px; }
+.tally { display: flex; gap: 12px; justify-content: center; font-size: 22px; font-weight: 700; }
+.tally span { background: rgba(255,255,255,.08); border-radius: 999px; padding: 6px 16px; }
+.brow { display: grid; grid-template-columns: 40px minmax(160px, 260px) 1fr 120px; gap: 12px; align-items: center; }
+.brow .rank { font-family: var(--display); font-size: 24px; color: #94a3b8; text-align: center; }
+.brow:first-of-type .rank { color: #fde047; }
+.bl { display: grid; line-height: 1.15; min-width: 0; } .bl b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 20px; } .bl small { color: #94a3b8; font-size: 13px; }
+.bbar { height: 26px; background: rgba(255,255,255,.06); border-radius: 999px; overflow: hidden; }
+.bbar i { display: block; height: 100%; background: var(--c); border-radius: 999px; transition: width .5s; }
+.bv { font-family: var(--display); font-size: 24px; color: #fde047; text-align: right; }
+.overlay.frozen { background: rgba(14,116,144,.97); }
+.arena.bounty { align-items: flex-start; }
+.bounty-board { align-content: start; }
+.tally { align-items: center; } .tally span { line-height: 1.2; }
+.arena.boss { display: block; }
+.boss { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 28px; }
+.hp { width: 100%; }

@@ -153,7 +153,15 @@
     return 'other';
   }
   /* Teaching mode metadata: derived from game mechanics, not the generic 'Game' type. */
+  /* An activity may list several modes itself, e.g. gameModes: ["Individual Review", "Collaborative Challenges"]. */
+  function gameModes(a) {
+    var listed = toArr(a.gameModes).filter(function (m) { return GAME_MODES.indexOf(m) >= 0; });
+    if (listed.length) return listed;
+    var one = gameMode(a);
+    return one ? [one] : [];
+  }
   function gameMode(a) {
+    if (toArr(a.gameModes).length) return toArr(a.gameModes)[0];
     var f = activityFormat(a);
     if (f === 'projects') return '';
     var players = window.MK_GAME_CAPABILITIES && window.MK_GAME_CAPABILITIES.get(a);
@@ -545,7 +553,7 @@
         (showWhere ? '<p class="where">' + esc(it.c.name) + ', ' + esc(unitLabel(it.c, it.u)) + '</p>' : '') +
         '<h3><a href="' + esc(activityUrl(a)) + '">' + esc(a.title) +
           '</a></h3>' +
-        (gameMode(a) ? '<span class="game-mode-tag">' + esc(gameMode(a)) + '</span>' : '') +
+        gameModes(a).map(function (m) { return '<span class="game-mode-tag">' + esc(m) + '</span>'; }).join(' ') +
         '<p class="desc">' + esc(shortDescription(a)) + '</p>' + resourceInfo(a) +
         '<div class="actions"><a class="btn btn-open" href="' + esc(activityUrl(a)) + '">' + esc(actionLabel(a)) + '</a>' +
           (activityFormat(a) === 'interactive-math' ? '<a class="btn btn-ghost" href="' + esc(presentationUrl(a)) + '" aria-label="Present ' + esc(a.title) + ' to the class">▣ Present</a>' : '') +
@@ -1019,7 +1027,7 @@
         (!state.unit || unitToken(it.c, it.u) === state.unit) &&
         (!state.category || RESOURCE_GROUPS.some(function (g) { return g.id === state.category && belongsToGroup(it.a, g); })) &&
         (!state.format || activityFormat(it.a) === state.format) &&
-        (!state.gameMode || gameMode(it.a) === state.gameMode);
+        (!state.gameMode || gameModes(it.a).indexOf(state.gameMode) >= 0);
     });
   }
   function browseSelect(id, label, choices, selected, allLabel) {
