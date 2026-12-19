@@ -5,7 +5,9 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
-  const IS_HOST = params.has("host");
+  /* The page opens on the teacher's setup. Students reach the join screen only through the shared
+     student link: mrksclassroom.com/battle (adds ?join) or a link with ?room=CODE. */
+  const IS_HOST = !(params.has("join") || params.has("room"));
   const LOCAL = MB_net.local;
 
   const TEAMS = [
@@ -172,12 +174,20 @@
         if (S.phase === "setup") { $("setupMsg").textContent = "Couldn't open the game room (" + err + "). Check the internet connection and try again."; S.net && S.net.close(); S.net = null; }
       });
     }
-    const joinUrl = () => { const host = location.host.replace(/^www\./, ""); return /mrksclassroom\.com$/.test(host) ? "mrksclassroom.com/battle" : host + location.pathname.replace(/index\.html$/, ""); };
+    const onSite = () => /(^|\.)mrksclassroom\.com$/.test(location.hostname);
+    const joinUrl = () => onSite() ? "mrksclassroom.com/battle" : location.host + location.pathname.replace(/index\.html$/, "") + "?join";
+    const studentLink = () => (onSite() ? "https://mrksclassroom.com/battle/" : location.origin + location.pathname) + "?room=" + S.code + (LOCAL ? "&local" : "");
+    $("copyLinkBtn").onclick = () => {
+      const link = studentLink(), done = () => { $("copyLinkBtn").textContent = "✅ Copied!"; setTimeout(() => ($("copyLinkBtn").textContent = "🔗 Copy student link"), 2000); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(link).then(done, () => prompt("Copy this link for your students:", link));
+      else prompt("Copy this link for your students:", link);
+    };
 
     function enterLobby() {
       S.phase = "lobby";
       $("roomCode").textContent = S.code; $("roomCodeMini").textContent = S.code;
       $("joinUrl").textContent = joinUrl(); $("joinUrlMini").textContent = joinUrl();
+      $("studentLinkText").textContent = studentLink().replace(/^https?:\/\//, "");
       if (S.settings.style === "teams") balanceTeams(false); else S.players.forEach((p) => (p.team = -1));
       S.players.forEach((p) => sendWelcome(p));
       broadcast({ t: "phase", phase: "lobby" });
@@ -561,6 +571,7 @@
      ===================================================================== */
   function runStudent() {
     $("student").hidden = false;
+    $("backLink").hidden = true;
     show("student", "s-join");
     const C = { conn: null, net: null, code: "", me: null, problem: null, waitUntil: 0, mode: "race", teams: [], claim: null, phase: "join", retry: 0 };
 
@@ -570,6 +581,7 @@
     if (preset) codeInput.value = preset;
 
     $("joinForm").onsubmit = (e) => { e.preventDefault(); connect(codeInput.value.trim()); };
+    if (preset.length === 5) setTimeout(() => connect(preset), 0); // the teacher's link carries the code: join straight away
 
     function tokenKey(code) { return "mathbattle-" + code; }
     function connect(code, quiet) {

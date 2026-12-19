@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>Math Battle · Mr. K's Classroom</title>
-<link rel="canonical" href="https://mrksclassroom.com/artifacts/math-battle/index.html">
-<meta http-equiv="refresh" content="0; url=../artifacts/math-battle/index.html">
-<script>location.replace("../artifacts/math-battle/index.html" + location.search + location.hash);</script>
+<title>Join Math Battle · Mr. K's Classroom</title>
+<meta http-equiv="refresh" content="0; url=../artifacts/math-battle/index.html?join">
+<script>
+  // Students' link: open the join screen, keeping a room code (?room=ABCDE) if the teacher's link has one.
+  var q = location.search ? location.search + "&join" : "?join";
+  location.replace("../artifacts/math-battle/index.html" + q + location.hash);
+</script>
 </head>
-<body><p><a href="../artifacts/math-battle/index.html">Go to Math Battle</a></p></body>
+<body><p><a href="../artifacts/math-battle/index.html?join">Join Math Battle</a></p></body>
 </html>

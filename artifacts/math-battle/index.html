@@ -27,7 +27,6 @@
       <p class="join-msg" id="joinMsg" role="status"></p>
     </form>
     <p class="fine">No sign-in and no names. You'll get a secret nickname.</p>
-    <p class="fine teacher-link">Teacher? <a href="?host">Host a game</a></p>
   </section>
 
   <section class="screen" id="s-wait" hidden>
@@ -131,6 +130,10 @@
     <div class="join-banner">
       <div><span class="label">Go to</span><b id="joinUrl">mrksclassroom.com/battle</b></div>
       <div><span class="label">Room code</span><b class="code" id="roomCode">-----</b></div>
+    </div>
+    <div class="share-row">
+      <button class="btn ghost" id="copyLinkBtn" type="button">🔗 Copy student link</button>
+      <span class="share-text">Post it in Google Classroom: <b id="studentLinkText"></b> takes students straight to this room.</span>
     </div>
     <div class="lobby-count"><b id="playerCount">0</b> players</div>
     <div class="lobby-teams" id="lobbyTeams"></div>
